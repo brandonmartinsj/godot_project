@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plano de estudos — Godot 4.7 · RPG 2D</title>
@@ -8,10 +10,10 @@
 <style>
 :root{
   --bg:#151221; --bg2:#1c1830; --panel:#241f38; --panel2:#2c2643;
-  --line:#3b3358; --line2:#4b4270;
-  --ink:#ece7f5; --dim:#9d94b8; --dimmer:#6f6790;
+  --line:#3b3358; --line2:#736aa3;
+  --ink:#ece7f5; --dim:#9d94b8; --dimmer:#948bb5;
   --f0:#f2b134; --f1:#8fc45a; --f2:#4cc9d4; --f3:#e884a8; --f4:#a68cf0;
-  --f5:#f08a4b; --f6:#e35d6a; --f7:#4fd9a4; --f8:#ecd35f;
+  --f5:#f08a4b; --f6:#e35d6a; --f7:#4fd9a4; --f8:#ecd35f; --f9:#6ba6f2; --f10:#d98ae8;
   --disp:"Bricolage Grotesque","Arial Black",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
   --util:"Silkscreen","Courier New",monospace;
@@ -25,6 +27,7 @@ body{
   background-attachment:fixed;
 }
 .wrap{max-width:1080px; margin:0 auto; padding:28px 18px 90px}
+:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 
 /* ---------- cabeçalho ---------- */
 .eyebrow{font-family:var(--util); font-size:10px; letter-spacing:.14em; color:var(--f0); text-transform:uppercase; margin:0 0 14px}
@@ -33,8 +36,9 @@ h1 em{font-style:normal; color:var(--f0)}
 .lede{color:var(--dim); max-width:60ch; margin:0 0 4px}
 .aviso{
   border-left:3px solid var(--f5); background:var(--bg2); padding:10px 14px;
-  margin:18px 0 26px; color:var(--dim); font-size:13.5px; max-width:62ch;
+  margin:18px 0 14px; color:var(--dim); font-size:13.5px; max-width:62ch;
 }
+.aviso.fim{margin-bottom:26px}
 .aviso b{color:var(--ink)}
 
 /* ---------- mapa (elemento assinatura) ---------- */
@@ -43,9 +47,10 @@ h1 em{font-style:normal; color:var(--f0)}
 .mapa-top h2{font-family:var(--util); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:0; font-weight:400}
 .mapa-pct{font-family:var(--util); font-size:18px; color:var(--ink)}
 .tiles{display:flex; flex-wrap:wrap; gap:14px}
-.tile-grupo{display:flex; flex-wrap:wrap; gap:3px; align-content:flex-start}
+/* 18px + 6px de gap = 24px de centro a centro: atende ao alvo mínimo da WCAG 2.5.8 */
+.tile-grupo{display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start}
 .tile{
-  width:13px; height:13px; padding:0; border:1px solid var(--line);
+  width:18px; height:18px; padding:0; border:1px solid var(--line);
   background:var(--panel); cursor:pointer; display:block;
 }
 .tile:hover{border-color:var(--ink)}
@@ -61,7 +66,7 @@ h1 em{font-style:normal; color:var(--f0)}
 .cel{background:var(--bg2); padding:13px 15px}
 .cel dt{font-family:var(--util); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--dimmer); margin:0 0 6px}
 .cel dd{margin:0; font-family:var(--disp); font-weight:800; font-size:22px; line-height:1}
-.cel dd small{font-family:var(--body); font-weight:400; font-size:12px; color:var(--dim)}
+.cel dd small{font-family:var(--body); font-weight:400; font-size:12px; color:var(--dim); display:inline-block; line-height:1.35}
 
 /* ---------- controles ---------- */
 .ctrl{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; font-size:13px}
@@ -73,7 +78,7 @@ h1 em{font-style:normal; color:var(--f0)}
 .sync-cab{display:flex; align-items:center; gap:12px; padding:12px 16px; cursor:pointer; list-style:none}
 .sync-cab::-webkit-details-marker{display:none}
 .sync-tit{font-family:var(--disp); font-weight:600; font-size:15px}
-.sync-est{margin-left:auto; font-family:var(--util); font-size:9px; letter-spacing:.08em; text-transform:uppercase; padding:4px 7px; border:1px solid var(--line); color:var(--dimmer)}
+.sync-est{margin-left:auto; font-family:var(--util); font-size:9px; letter-spacing:.08em; text-transform:uppercase; padding:4px 7px; border:1px solid var(--line2); color:var(--dimmer)}
 .sync-est[data-e=ok]{color:var(--f7); border-color:var(--f7)}
 .sync-est[data-e=pendente]{color:var(--f0); border-color:var(--f0)}
 .sync-est[data-e=erro]{color:var(--f6); border-color:var(--f6)}
@@ -84,19 +89,18 @@ h1 em{font-style:normal; color:var(--f0)}
 .sync-campos{display:grid; gap:5px; max-width:520px; margin:16px 0}
 .sync-campos label{font-family:var(--util); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--dimmer); margin-top:9px}
 .sync-campos input{
-  background:var(--panel); border:2px solid var(--line); color:var(--ink);
+  background:var(--panel); border:2px solid var(--line2); color:var(--ink);
   padding:9px 11px; font-family:var(--body); font-size:13px; width:100%;
 }
-.sync-campos input:focus{outline:none; border-color:var(--line2)}
 .sync-btns{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
 .sync-log{font-family:var(--util); font-size:9.5px; letter-spacing:.05em; color:var(--dimmer); min-height:14px; margin:0}
 .sync-aviso{border-left:3px solid var(--f5); padding:9px 12px; background:var(--panel); font-size:12.5px; color:var(--dim); max-width:66ch; margin:14px 0 0}
 .ctrl label{font-family:var(--util); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--dimmer)}
 input[type=date],button.btn{
   font-family:var(--body); font-size:13px; color:var(--ink); background:var(--panel);
-  border:2px solid var(--line); padding:7px 12px; cursor:pointer;
+  border:2px solid var(--line2); padding:7px 12px; cursor:pointer;
 }
-button.btn:hover,input[type=date]:hover{border-color:var(--line2)}
+button.btn:hover,input[type=date]:hover{border-color:var(--ink)}
 button.btn[aria-pressed=true]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .perigo{margin-left:auto; color:var(--dim); border-color:transparent; background:transparent}
 .perigo:hover{color:var(--f6)}
@@ -113,7 +117,7 @@ button.btn[aria-pressed=true]{background:var(--ink); color:var(--bg); border-col
 .fase-tit{font-family:var(--disp); font-weight:600; font-size:clamp(17px,3vw,21px); letter-spacing:-.01em; margin:0}
 .fase-sub{font-family:var(--util); font-size:9px; letter-spacing:.08em; color:var(--dimmer); text-transform:uppercase; margin-top:5px; display:block}
 .fase-dir{display:flex; align-items:center; gap:12px}
-.barra{width:78px; height:8px; background:var(--panel); border:1px solid var(--line)}
+.barra{width:78px; height:8px; background:var(--panel); border:1px solid var(--line2)}
 .barra i{display:block; height:100%; background:var(--cor); width:0}
 .fase-pct{font-family:var(--util); font-size:11px; color:var(--dim); min-width:38px; text-align:right}
 .seta{color:var(--dimmer); font-size:11px; transition:transform .15s}
@@ -124,7 +128,7 @@ button.btn[aria-pressed=true]{background:var(--ink); color:var(--bg); border-col
 /* ---------- semanas ---------- */
 .sem{border-left:2px solid var(--line); padding:0 0 20px 16px; margin-left:4px; position:relative}
 .sem:last-child{padding-bottom:4px}
-.sem::before{content:""; position:absolute; left:-6px; top:6px; width:10px; height:10px; background:var(--panel); border:2px solid var(--line)}
+.sem::before{content:""; position:absolute; left:-6px; top:6px; width:10px; height:10px; background:var(--panel); border:2px solid var(--line2)}
 .sem.feita::before{background:var(--cor); border-color:var(--cor)}
 .sem.agora::before{background:var(--ink); border-color:var(--ink)}
 .sem-cab{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:9px}
@@ -132,7 +136,6 @@ button.btn[aria-pressed=true]{background:var(--ink); color:var(--bg); border-col
 .sem-tit{font-family:var(--disp); font-weight:600; font-size:16px; margin:0; letter-spacing:-.005em}
 .sem-data{font-family:var(--util); font-size:9px; color:var(--dimmer); margin-left:auto; letter-spacing:.06em; white-space:nowrap}
 .sem.feita .sem-tit{color:var(--dim)}
-.tag-agora{font-family:var(--util); font-size:8px; background:var(--ink); color:var(--bg); padding:3px 5px; letter-spacing:.08em}
 ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
 .tk{display:flex; gap:10px; align-items:flex-start; cursor:pointer; color:var(--dim); font-size:14px; line-height:1.45}
 .tk:hover{color:var(--ink)}
@@ -150,22 +153,21 @@ ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:co
 .refs{display:flex; flex-wrap:wrap; gap:6px; margin:11px 0 0}
 .ref{
   display:inline-flex; align-items:center; gap:6px; text-decoration:none;
-  border:1px solid var(--line); background:var(--panel); color:var(--dim);
+  border:1px solid var(--line2); background:var(--panel); color:var(--dim);
   padding:4px 8px 4px 5px; font-size:12px; line-height:1.3;
 }
 .ref b{font-family:var(--util); font-size:8px; letter-spacing:.06em; text-transform:uppercase; color:var(--cor); font-weight:400}
 .ref:hover{border-color:var(--cor); color:var(--ink)}
-.ref:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
-.sem.feita .refs{opacity:.45}
+.sem.feita .refs{opacity:.6}
 .nota label{display:block; font-family:var(--util); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--dimmer); margin-bottom:6px}
 .nota textarea{
   width:100%; min-height:62px; resize:vertical; background:var(--panel); color:var(--ink);
-  border:2px solid var(--line); padding:10px; font-family:var(--body); font-size:13.5px;
+  border:2px solid var(--line2); padding:10px; font-family:var(--body); font-size:13.5px;
 }
-.nota textarea:focus{outline:none; border-color:var(--line2)}
 
 .rodape{margin-top:40px; padding-top:20px; border-top:2px solid var(--line); color:var(--dimmer); font-size:12.5px; max-width:62ch}
 .aviso-store{display:none; background:#3a2130; border-left:3px solid var(--f6); padding:10px 14px; margin-bottom:18px; font-size:13px; color:var(--ink)}
+.erro-dados{background:#3a2130; border-left:3px solid var(--f6); padding:14px 16px; margin:18px 0; font-size:13.5px; color:var(--ink)}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important} html{scroll-behavior:auto}}
 @media (max-width:560px){
@@ -178,18 +180,22 @@ ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:co
 <div class="wrap">
   <p class="eyebrow">Plano de estudos · Godot 4.7 · 2h por semana</p>
   <h1>Do zero ao <em>RPG de exploração</em> em pixel art</h1>
-  <p class="lede">134 semanas, 9 fases, 268 horas de estudo. Cada semana é uma sessão de 2 horas com objetivos fechados e links para pesquisar. Marque o que concluir — o progresso fica salvo neste dispositivo.</p>
+  <p class="lede"><span id="ledeNumeros">…</span> Cada semana é uma sessão de 2 horas com objetivos fechados e links para pesquisar. Marque o que concluir — o progresso fica salvo neste dispositivo.</p>
   <p class="lede" style="font-size:13px;margin-top:10px">Cada semana traz referências: <b style="color:var(--f2)">classe</b> abre a página oficial daquele nó, <b style="color:var(--f2)">docs</b> abre a busca na documentação e <b style="color:var(--f2)">vídeo</b> abre uma busca no YouTube.</p>
 
   <div class="aviso">
-    <b>Sobre o ritmo:</b> 2h por semana são cerca de 104h por ano. Este roteiro leva aproximadamente <b>2 anos e 7 meses</b>. Se algum dia você conseguir dobrar a carga, o plano encurta pela metade sem precisar ser reescrito — só marque duas semanas por semana.
+    <b>Sobre o ritmo:</b> 2h por semana são cerca de 104h por ano. Este roteiro leva aproximadamente <b id="avisoDuracao">—</b>. Se algum dia você conseguir dobrar a carga, o plano encurta pela metade sem precisar ser reescrito — só marque duas semanas por semana.
+  </div>
+
+  <div class="aviso fim">
+    <b>Sobre o escopo:</b> estas <b id="avisoHoras">—</b> cobrem aprender e construir os <b>sistemas</b> do jogo: inventário, diálogo, missões, combate. O <b>conteúdo</b> — mapas, falas, arte, as missões de verdade — só aparece nas semanas de projeto e na fatia vertical. Reserve um orçamento à parte para produzi-lo, senão a última semana chega com todos os sistemas prontos e nenhum jogo.
   </div>
 
   <div class="aviso-store" id="avisoStore">Este ambiente bloqueou o armazenamento do navegador. As marcações valem só nesta sessão. Baixe o arquivo HTML e abra direto no navegador para que o progresso passe a ser gravado no localStorage.</div>
 
   <section class="mapa">
     <div class="mapa-top">
-      <h2>Mapa das 134 semanas</h2>
+      <h2 id="mapaTitulo">Mapa das semanas</h2>
       <span class="mapa-pct" id="mapaPct">0%</span>
     </div>
     <div class="tiles" id="tiles"></div>
@@ -197,9 +203,9 @@ ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:co
   </section>
 
   <dl class="painel">
-    <div class="cel"><dt>Semanas concluídas</dt><dd id="stSem">0 <small>/ 134</small></dd></div>
-    <div class="cel"><dt>Horas investidas</dt><dd id="stHoras">0 <small>/ 268 h</small></dd></div>
-    <div class="cel"><dt>Semana atual</dt><dd id="stAtual">1</dd></div>
+    <div class="cel"><dt>Semanas concluídas</dt><dd id="stSem">0</dd></div>
+    <div class="cel"><dt>Horas investidas</dt><dd id="stHoras">0</dd></div>
+    <div class="cel"><dt>Onde você parou</dt><dd id="stAtual">—</dd></div>
     <div class="cel"><dt>Previsão de término</dt><dd id="stFim">—</dd></div>
   </dl>
 
@@ -221,9 +227,9 @@ ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:co
       <span class="sync-est" id="syncEstado" data-e="off">desligado</span>
     </summary>
     <div class="sync-corpo">
-      <p>O progresso é gravado num gist privado da sua conta do GitHub. Configure uma vez em cada computador e o resto acontece sozinho: ao abrir a página ela baixa a versão mais recente, e alguns segundos depois de cada marcação ela envia de volta.</p>
+      <p>O progresso é gravado num gist privado da sua conta do GitHub. Configure uma vez em cada computador e o resto acontece sozinho: ao abrir a página ela combina o que está aqui com o que está na nuvem, e alguns segundos depois de cada marcação ela envia de volta.</p>
       <ol>
-        <li>Crie um token em <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Plano%20de%20estudos%20Godot" target="_blank" rel="noopener">github.com/settings/tokens</a> — o escopo <b>gist</b> já vem marcado. Escolha validade longa e copie o token, que só aparece uma vez.</li>
+        <li>Crie um <b>fine-grained token</b> em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a>, com a permissão <b>Gists: Read and write</b> e nada mais. Copie o token, que só aparece uma vez.</li>
         <li>Cole abaixo e clique em <b>Conectar</b>. O gist é criado automaticamente, como privado.</li>
         <li>No segundo computador, cole o mesmo token <b>e</b> o ID do gist que vai aparecer aqui.</li>
       </ol>
@@ -240,8 +246,8 @@ ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:co
         <button class="btn" id="abrirGist">Abrir o gist</button>
         <button class="btn perigo" id="desconectar">Desconectar</button>
       </div>
-      <p class="sync-log" id="syncLog"></p>
-      <p class="sync-aviso">O token fica guardado neste navegador. Use um token só com escopo <b>gist</b> e não configure isso em computador compartilhado. Se abrir o arquivo como <code>file://</code> e a conexão falhar, publique a página no GitHub Pages ou sirva por um servidor local — algumas versões de navegador bloqueiam requisições vindas de arquivos locais.</p>
+      <p class="sync-log" id="syncLog" aria-live="polite"></p>
+      <p class="sync-aviso"><b>Como o conflito é resolvido:</b> as marcações dos dois computadores são somadas, nunca substituídas — nada de trabalho se perde. Em compensação, <b>desmarcar não se propaga</b>: para forçar a versão da nuvem, use <b>Baixar agora</b>. O token fica guardado neste navegador; prefira um fine-grained token só com Gists e não configure isso em computador compartilhado. Se abrir o arquivo como <code>file://</code> e a conexão falhar, publique a página no GitHub Pages ou sirva por um servidor local.</p>
     </div>
   </details>
 
@@ -250,333 +256,2057 @@ ul.tarefas{list-style:none; margin:0; padding:0; display:flex; flex-direction:co
   <p class="rodape">Regra que vale mais que o cronograma: 30% do tempo assistindo ou lendo, 70% construindo. Se uma semana virar duas, tudo bem — o que não pode é pular a Fase 2, que é onde a arquitetura do RPG é decidida.</p>
 </div>
 
+<script type="application/json" id="dadosPlano">[
+ {
+  "id": "fundamentos-da-engine",
+  "nome": "Fundamentos da engine",
+  "cor": "--f0",
+  "meta": "Parar de copiar tutorial e entender o modelo mental do Godot: cenas, nós, sinais e GDScript com tipagem.",
+  "semanas": [
+   {
+    "id": "definir-o-jogo-antes-de-abrir-a-engine",
+    "titulo": "Definir o jogo antes de abrir a engine",
+    "tarefas": [
+     "Escrever o pitch em uma frase: gênero, cenário e o que o jogador faz o tempo todo",
+     "Listar o escopo mínimo da versão 1.0 e, ao lado, o que fica explicitamente de fora",
+     "Escolher três jogos de referência e anotar o que você rouba de cada um"
+    ],
+    "refs": [
+     "y:como escrever game design document jogo indie",
+     "y:definir escopo de jogo solo o que cortar"
+    ]
+   },
+   {
+    "id": "instalar-e-conhecer-o-editor",
+    "titulo": "Instalar e conhecer o editor",
+    "tarefas": [
+     "Baixar o Godot 4.7 (versão padrão; a .NET só se for usar C#)",
+     "Percorrer os docks: Cena, Sistema de Arquivos, Inspetor e Saída",
+     "Criar um projeto vazio com pastas /scenes, /scripts e /assets e rodar com F5"
+    ],
+    "refs": [
+     "d:introduction to godot",
+     "y:godot 4 instalação interface do editor"
+    ]
+   },
+   {
+    "id": "controle-de-versao-e-backup",
+    "titulo": "Controle de versão e backup",
+    "tarefas": [
+     "Instalar o Git e criar o repositório do projeto ainda no primeiro dia",
+     ".gitignore do Godot: ignorar .godot/, exports e arquivos gerados de importação",
+     "Commit ao fim de cada sessão e cópia remota privada — testar restaurar de um clone limpo"
+    ],
+    "refs": [
+     "d:version control systems",
+     "y:godot 4 git gitignore configurar projeto"
+    ]
+   },
+   {
+    "id": "node-e-scene-o-modelo-mental",
+    "titulo": "Node e Scene: o modelo mental",
+    "tarefas": [
+     "Montar uma árvore Node2D > Sprite2D e observar o transform herdado",
+     "Salvar como .tscn e entender o que uma cena representa",
+     "Ler o capítulo Nodes and Scenes na documentação oficial"
+    ],
+    "refs": [
+     "d:nodes and scenes",
+     "c:Node",
+     "y:godot 4 nodes e cenas explicado"
+    ]
+   },
+   {
+    "id": "instanciar-cenas",
+    "titulo": "Instanciar cenas",
+    "tarefas": [
+     "Criar uma cena reutilizável (uma moeda) e instanciar pelo editor",
+     "Instanciar por código com preload().instantiate() e add_child()",
+     "Exercício: espalhar 10 moedas em posições aleatórias ao iniciar"
+    ],
+    "refs": [
+     "d:instancing",
+     "c:PackedScene",
+     "y:godot 4 instanciar cena por codigo"
+    ]
+   },
+   {
+    "id": "gdscript-i-sintaxe-e-tipagem",
+    "titulo": "GDScript I: sintaxe e tipagem",
+    "tarefas": [
+     "Variáveis tipadas, const e enum",
+     "Funções com parâmetros e retorno tipados",
+     "Exercício: função que calcula dano considerando defesa e imprime no Output"
+    ],
+    "refs": [
+     "d:gdscript basics",
+     "d:static typing gdscript",
+     "y:godot 4 gdscript tipagem estatica"
+    ]
+   },
+   {
+    "id": "gdscript-ii-estruturas-de-dados",
+    "titulo": "GDScript II: estruturas de dados",
+    "tarefas": [
+     "Array e Dictionary: percorrer, filtrar e ordenar",
+     "Usar for, while e match",
+     "Exercício: inventário em Dictionary com adicionar e remover pelo console"
+    ],
+    "refs": [
+     "c:Array",
+     "c:Dictionary",
+     "y:godot 4 array dictionary gdscript"
+    ]
+   },
+   {
+    "id": "ciclo-de-vida-e-delta",
+    "titulo": "Ciclo de vida e delta",
+    "tarefas": [
+     "_ready, _process, _physics_process e _exit_tree",
+     "Entender por que multiplicar por delta",
+     "Exercício: sprite que gira e oscila em senoide"
+    ],
+    "refs": [
+     "d:node notifications",
+     "c:Node",
+     "y:godot 4 process vs physics process delta"
+    ]
+   },
+   {
+    "id": "entrada-do-jogador",
+    "titulo": "Entrada do jogador",
+    "tarefas": [
+     "Configurar ações no Input Map em vez de teclas fixas no código",
+     "Diferença entre is_action_pressed e is_action_just_pressed",
+     "Exercício: mover um sprite nas 8 direções com a diagonal normalizada"
+    ],
+    "refs": [
+     "c:Input",
+     "c:InputEvent",
+     "y:godot 4 input map acoes teclado"
+    ]
+   },
+   {
+    "id": "sinais-i",
+    "titulo": "Sinais I",
+    "tarefas": [
+     "Conectar um sinal nativo pelo editor e por código com Callable",
+     "Entender como sinal desacopla quem avisa de quem reage",
+     "Exercício: botão que incrementa um contador em outro nó"
+    ],
+    "refs": [
+     "d:signals",
+     "c:Callable",
+     "y:godot 4 sinais signals tutorial"
+    ]
+   },
+   {
+    "id": "sinais-ii-sinais-customizados",
+    "titulo": "Sinais II: sinais customizados",
+    "tarefas": [
+     "Declarar signal com parâmetros e emitir",
+     "Conectar, desconectar e verificar com is_connected",
+     "Exercício: componente de vida que emite vida_alterada e morreu"
+    ],
+    "refs": [
+     "d:custom signals",
+     "c:Object",
+     "y:godot 4 sinal customizado gdscript"
+    ]
+   },
+   {
+    "id": "referencias-e-organizacao",
+    "titulo": "Referências e organização",
+    "tarefas": [
+     "@onready, @export, %NomeÚnico e get_node: quando usar cada um",
+     "Definir convenção de nomes e estrutura de pastas do projeto",
+     "Refatorar os exercícios anteriores usando @export no lugar de caminhos fixos"
+    ],
+    "refs": [
+     "d:gdscript exports",
+     "d:project organization",
+     "y:godot 4 onready export unique name"
+    ]
+   },
+   {
+    "id": "projeto-pong-construir",
+    "titulo": "Projeto Pong: construir",
+    "tarefas": [
+     "Bola com direção e velocidade, duas raquetes e paredes",
+     "Detecção de colisão e rebote",
+     "Reinício da bola ao sair da tela"
+    ],
+    "refs": [
+     "d:2d movement overview",
+     "y:godot 4 pong tutorial completo"
+    ]
+   },
+   {
+    "id": "projeto-pong-fechar",
+    "titulo": "Projeto Pong: fechar",
+    "tarefas": [
+     "Placar na tela e condição de vitória",
+     "Adicionar um efeito sonoro",
+     "Exportar para desktop e rodar o executável fora do editor"
+    ],
+    "refs": [
+     "d:exporting projects",
+     "y:godot 4 exportar jogo para windows"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mundo-2d-e-pixel-art",
+  "nome": "Mundo 2D e pixel art",
+  "cor": "--f1",
+  "meta": "Deixar o projeto pixel-perfect desde o início e construir a base de exploração: movimento, tiles, câmera e animação.",
+  "semanas": [
+   {
+    "id": "configuracao-pixel-perfect",
+    "titulo": "Configuração pixel-perfect",
+    "tarefas": [
+     "Import padrão de texturas: filtro Nearest e mipmaps desligados",
+     "Stretch Mode canvas_items, Aspect keep e resolução base 320x180",
+     "Ativar snap de transformações 2D e anotar todas as configs num README"
+    ],
+    "refs": [
+     "d:pixel art",
+     "d:multiple resolutions",
+     "y:godot 4 pixel perfect setup projeto"
+    ]
+   },
+   {
+    "id": "sprites-e-spritesheets",
+    "titulo": "Sprites e spritesheets",
+    "tarefas": [
+     "Sprite2D: region, hframes/vframes, offset e centralização",
+     "Cortar uma spritesheet e fixar o tamanho de tile do projeto (16x16)",
+     "Instalar Aseprite (ou LibreSprite/Piskel) e desenhar um tile de chão"
+    ],
+    "refs": [
+     "c:Sprite2D",
+     "d:importing images",
+     "y:godot 4 importar spritesheet pixel art"
+    ]
+   },
+   {
+    "id": "arte-produzir-ou-licenciar",
+    "titulo": "Arte: produzir ou licenciar",
+    "tarefas": [
+     "Estimar quantos sprites o escopo da semana 1 exige e quanto isso custa a 2h por semana",
+     "Decidir por categoria: desenhar, comprar ou usar pacote livre (itch.io, Kenney, OpenGameArt)",
+     "Registrar a licença de cada asset num CREDITS.md desde o primeiro arquivo baixado"
+    ],
+    "refs": [
+     "y:onde encontrar assets pixel art gratuitos para jogos",
+     "y:licencas cc0 e assets em jogos indie"
+    ]
+   },
+   {
+    "id": "characterbody2d-top-down",
+    "titulo": "CharacterBody2D top-down",
+    "tarefas": [
+     "velocity somado a move_and_slide()",
+     "Normalizar o vetor de entrada antes de aplicar a velocidade",
+     "Exercício: andar em 8 direções sem ficar mais rápido na diagonal"
+    ],
+    "refs": [
+     "c:CharacterBody2D",
+     "d:using character body 2d",
+     "y:godot 4 top down movement 2d"
+    ]
+   },
+   {
+    "id": "colisoes",
+    "titulo": "Colisões",
+    "tarefas": [
+     "CollisionShape2D, StaticBody2D e Area2D: quando usar cada um",
+     "Nomear collision layers e masks no Project Settings",
+     "Exercício: sala fechada com obstáculos intransponíveis"
+    ],
+    "refs": [
+     "c:CollisionShape2D",
+     "d:collision layers and masks",
+     "y:godot 4 collision layers e masks"
+    ]
+   },
+   {
+    "id": "tilemaplayer-i",
+    "titulo": "TileMapLayer I",
+    "tarefas": [
+     "Criar um TileSet a partir de um atlas de imagem",
+     "Pintar o mapa e adicionar colisão física aos tiles",
+     "Entender por que o antigo nó TileMap foi substituído por TileMapLayer"
+    ],
+    "refs": [
+     "c:TileMapLayer",
+     "d:using tilesets",
+     "y:godot 4 tilemaplayer tileset colisao"
+    ]
+   },
+   {
+    "id": "tilemaplayer-ii-terrenos",
+    "titulo": "TileMapLayer II: terrenos",
+    "tarefas": [
+     "Configurar terrain sets e bitmask para autotile",
+     "Separar em camadas: chão, decoração e acima do jogador",
+     "Pintar um mapa de teste inteiro usando autotile"
+    ],
+    "refs": [
+     "c:TileSet",
+     "d:using tilemaps",
+     "y:godot 4 terrain autotile tilemaplayer"
+    ]
+   },
+   {
+    "id": "profundidade-e-y-sort",
+    "titulo": "Profundidade e Y-sort",
+    "tarefas": [
+     "Ativar y_sort_enabled e entender a ordenação por posição",
+     "Fazer árvores e telhados por onde o jogador passa atrás",
+     "Resolver o caso de objetos altos com mais de um tile"
+    ],
+    "refs": [
+     "c:CanvasItem",
+     "d:y sort",
+     "y:godot 4 y sort profundidade 2d"
+    ]
+   },
+   {
+    "id": "camera2d",
+    "titulo": "Camera2D",
+    "tarefas": [
+     "limits, position smoothing e drag margins",
+     "Exercício: câmera que segue o jogador e trava nas bordas do mapa",
+     "Testar como a câmera se comporta na resolução base"
+    ],
+    "refs": [
+     "c:Camera2D",
+     "d:camera2d",
+     "y:godot 4 camera2d limits smoothing"
+    ]
+   },
+   {
+    "id": "animatedsprite2d",
+    "titulo": "AnimatedSprite2D",
+    "tarefas": [
+     "Montar SpriteFrames com idle e caminhada nas 4 direções",
+     "Trocar a animação conforme a direção do movimento",
+     "Guardar a última direção para o idle correto"
+    ],
+    "refs": [
+     "c:AnimatedSprite2D",
+     "c:SpriteFrames",
+     "y:godot 4 animatedsprite2d quatro direcoes"
+    ]
+   },
+   {
+    "id": "animationplayer",
+    "titulo": "AnimationPlayer",
+    "tarefas": [
+     "Keyframes de qualquer propriedade e trilha de chamada de método",
+     "Usar o sinal animation_finished",
+     "Decidir quando prefere AnimationPlayer em vez de AnimatedSprite2D"
+    ],
+    "refs": [
+     "c:AnimationPlayer",
+     "d:animation introduction",
+     "y:godot 4 animationplayer tutorial"
+    ]
+   },
+   {
+    "id": "maquina-de-estados-simples",
+    "titulo": "Máquina de estados simples",
+    "tarefas": [
+     "Enum de estados IDLE e WALK com match no _physics_process",
+     "Mover a lógica de movimento para dentro dos estados",
+     "Adicionar um terceiro estado (correr ou interagir)"
+    ],
+    "refs": [
+     "d:finite state machine",
+     "y:godot 4 state machine gdscript player"
+    ]
+   },
+   {
+    "id": "troca-de-cena-e-portais",
+    "titulo": "Troca de cena e portais",
+    "tarefas": [
+     "change_scene_to_file e o problema de perder o estado do jogo",
+     "Área de portal que leva a outro mapa com posição de chegada",
+     "Fade simples entre os mapas"
+    ],
+    "refs": [
+     "d:change scenes manually",
+     "c:SceneTree",
+     "y:godot 4 mudar de cena com transicao"
+    ]
+   },
+   {
+    "id": "projeto-vila-mapa",
+    "titulo": "Projeto Vila: mapa",
+    "tarefas": [
+     "Montar a vila com o tileset: casas, caminhos, cerca e água",
+     "Aplicar autotile e Y-sort em todo o mapa"
+    ],
+    "refs": [
+     "d:using tilesets",
+     "y:godot 4 montar mapa top down tileset"
+    ]
+   },
+   {
+    "id": "projeto-vila-fechar",
+    "titulo": "Projeto Vila: fechar",
+    "tarefas": [
+     "Jogador animado com colisões corretas",
+     "Dois mapas conectados por portal",
+     "Câmera limitada às bordas de cada mapa"
+    ],
+    "refs": [
+     "c:Camera2D",
+     "y:godot 4 rpg exploracao prototipo 2d"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arquitetura-e-dados",
+  "nome": "Arquitetura e dados",
+  "cor": "--f2",
+  "meta": "A fase que decide se o RPG termina. Aqui entram autoloads, Resources e save — a base que evita reescrever tudo daqui a um ano.",
+  "semanas": [
+   {
+    "id": "autoloads-i",
+    "titulo": "Autoloads I",
+    "tarefas": [
+     "Criar o singleton GameState e entender a ordem de carregamento",
+     "Guardar dados que precisam sobreviver à troca de cena",
+     "Cuidado: o que NÃO deve virar autoload"
+    ],
+    "refs": [
+     "d:singletons autoload",
+     "y:godot 4 autoload singleton explicado"
+    ]
+   },
+   {
+    "id": "autoloads-ii-eventbus",
+    "titulo": "Autoloads II: EventBus",
+    "tarefas": [
+     "Criar um autoload que só declara sinais globais",
+     "Exercício: emitir moeda_coletada e ouvir do HUD sem referência direta",
+     "Comparar com a alternativa de acoplar os nós diretamente"
+    ],
+    "refs": [
+     "d:signals",
+     "y:godot 4 event bus signal bus autoload"
+    ]
+   },
+   {
+    "id": "resources-i-o-conceito",
+    "titulo": "Resources I: o conceito",
+    "tarefas": [
+     "class_name + extends Resource + @export",
+     "Por que Resource é melhor que Dictionary solto para dados de RPG",
+     "Ler a documentação da classe Resource"
+    ],
+    "refs": [
+     "c:Resource",
+     "d:resources",
+     "y:godot 4 custom resource tutorial"
+    ]
+   },
+   {
+    "id": "resources-ii-dados-sem-codigo",
+    "titulo": "Resources II: dados sem código",
+    "tarefas": [
+     "Criar ItemResource com ícone, nome, descrição, empilhável e valor",
+     "Salvar 10 itens diferentes como .tres pelo Inspetor",
+     "Confirmar que dá para criar item novo sem escrever código"
+    ],
+    "refs": [
+     "d:creating custom resources",
+     "y:godot 4 resource item database rpg"
+    ]
+   },
+   {
+    "id": "resources-iii-carregar-e-listar",
+    "titulo": "Resources III: carregar e listar",
+    "tarefas": [
+     "load, preload e ResourceLoader: diferenças práticas",
+     "Varrer uma pasta com DirAccess e montar um banco de itens",
+     "Carregar o banco no início do jogo pelo GameState"
+    ],
+    "refs": [
+     "c:ResourceLoader",
+     "c:DirAccess",
+     "y:godot 4 carregar resources de uma pasta"
+    ]
+   },
+   {
+    "id": "composicao-com-nos",
+    "titulo": "Composição com nós",
+    "tarefas": [
+     "Criar HealthComponent como nó reutilizável",
+     "Criar Hitbox e Hurtbox conversando por sinal",
+     "Aplicar os componentes no jogador e num objeto quebrável"
+    ],
+    "refs": [
+     "d:node composition",
+     "y:godot 4 composition health component"
+    ]
+   },
+   {
+    "id": "maquina-de-estados-formal",
+    "titulo": "Máquina de estados formal",
+    "tarefas": [
+     "State como nó filho e StateMachine que delega enter/exit/update",
+     "Refatorar o jogador para o padrão",
+     "Comparar com a versão em enum e anotar prós e contras"
+    ],
+    "refs": [
+     "d:state design pattern",
+     "y:godot 4 state machine com nodes"
+    ]
+   },
+   {
+    "id": "areas-gatilhos-e-deteccao",
+    "titulo": "Áreas, gatilhos e detecção",
+    "tarefas": [
+     "body_entered e body_exited, monitoring e monitorable",
+     "Exercício: zona que troca a música ao entrar",
+     "Área de interação reutilizável"
+    ],
+    "refs": [
+     "c:Area2D",
+     "d:using area2d",
+     "y:godot 4 area2d trigger deteccao"
+    ]
+   },
+   {
+    "id": "grupos",
+    "titulo": "Grupos",
+    "tarefas": [
+     "add_to_group e get_tree().get_nodes_in_group",
+     "Quando grupo resolve melhor que sinal",
+     "Exercício: pausar todos os inimigos de uma vez"
+    ],
+    "refs": [
+     "d:groups",
+     "c:SceneTree",
+     "y:godot 4 groups tutorial"
+    ]
+   },
+   {
+    "id": "inventario-i-modelagem",
+    "titulo": "Inventário I: modelagem",
+    "tarefas": [
+     "InventorySlot com item e quantidade",
+     "InventoryResource com lista de slots",
+     "Definir regras de empilhamento e limite de espaço"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 inventory system resource"
+    ]
+   },
+   {
+    "id": "inventario-ii-logica",
+    "titulo": "Inventário II: lógica",
+    "tarefas": [
+     "add_item, remove_item, has_item e contagem total",
+     "Tratar o caso de inventário cheio e de pilha parcial",
+     "Testar tudo pelo console antes de existir qualquer interface"
+    ],
+    "refs": [
+     "y:godot 4 inventory add remove stack",
+     "d:gdscript basics"
+    ]
+   },
+   {
+    "id": "save-load-i-arquivos",
+    "titulo": "Save/Load I: arquivos",
+    "tarefas": [
+     "Diferença entre user:// e res://",
+     "FileAccess com JSON.stringify e JSON.parse",
+     "Salvar e reler um dicionário simples"
+    ],
+    "refs": [
+     "c:FileAccess",
+     "c:JSON",
+     "y:godot 4 salvar jogo json"
+    ]
+   },
+   {
+    "id": "save-load-ii-o-que-salvar",
+    "titulo": "Save/Load II: o que salvar",
+    "tarefas": [
+     "Serializar Resources para dicionário em vez de salvar o .tres do jogador",
+     "Entender por que carregar .tres de save é risco de segurança",
+     "Definir a lista do que precisa ser salvo no seu jogo"
+    ],
+    "refs": [
+     "d:saving games",
+     "c:ResourceSaver",
+     "y:godot 4 save system com resources"
+    ]
+   },
+   {
+    "id": "save-load-iii-savemanager",
+    "titulo": "Save/Load III: SaveManager",
+    "tarefas": [
+     "Autoload com save(), load() e múltiplos slots",
+     "Campo de versão no save para permitir migração futura",
+     "Botão de salvar e carregar funcionando de verdade"
+    ],
+    "refs": [
+     "d:saving games",
+     "y:godot 4 save manager multiplos slots"
+    ]
+   },
+   {
+    "id": "depuracao",
+    "titulo": "Depuração",
+    "tarefas": [
+     "Breakpoints, painel Debugger e Remote scene tree",
+     "print_debug, assert e monitores de desempenho",
+     "Provocar um erro de propósito e rastrear a origem"
+    ],
+    "refs": [
+     "d:overview of debugging tools",
+     "d:debugger panel",
+     "y:godot 4 debugger breakpoints"
+    ]
+   },
+   {
+    "id": "refatoracao-e-convencoes",
+    "titulo": "Refatoração e convenções",
+    "tarefas": [
+     "Revisar tudo feito até aqui e padronizar nomes de nós, arquivos e sinais",
+     "Escrever um documento curto de convenções do projeto",
+     "Apagar código morto sem dó"
+    ],
+    "refs": [
+     "d:gdscript style guide",
+     "d:best practices",
+     "y:boas praticas godot 4 organizacao projeto"
+    ]
+   },
+   {
+    "id": "testes-automatizados",
+    "titulo": "Testes automatizados",
+    "tarefas": [
+     "Instalar GUT ou GdUnit4 pela Asset Library e deixar o primeiro teste passando",
+     "Testar as regras do inventário: empilhar, estourar o limite e remover mais do que existe",
+     "Rodar a suíte antes de cada commit e escrever um teste para cada bug que aparecer"
+    ],
+    "refs": [
+     "y:godot 4 gut unit test tutorial",
+     "y:gdunit4 godot testes automatizados"
+    ]
+   },
+   {
+    "id": "projeto-coleta-mundo-e-itens",
+    "titulo": "Projeto Coleta: mundo e itens",
+    "tarefas": [
+     "Itens espalhados pelo mapa que entram no inventário ao encostar",
+     "Todos os itens vindos de .tres, nenhum hardcoded"
+    ],
+    "refs": [
+     "c:Area2D",
+     "y:godot 4 coletar itens inventario"
+    ]
+   },
+   {
+    "id": "projeto-coleta-persistir",
+    "titulo": "Projeto Coleta: persistir",
+    "tarefas": [
+     "Salvar inventário, posição do jogador e itens já coletados",
+     "Recarregar o jogo e conferir que nada voltou a aparecer",
+     "Testar salvar, fechar o executável e abrir de novo"
+    ],
+    "refs": [
+     "d:saving games",
+     "y:godot 4 salvar inventario e posicao"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "interface",
+  "nome": "Interface",
+  "cor": "--f3",
+  "meta": "Control, temas e a caixa de diálogo. UI em pixel art tem armadilhas próprias: fonte, escala e nine-patch.",
+  "semanas": [
+   {
+    "id": "nos-control-e-ancoras",
+    "titulo": "Nós Control e âncoras",
+    "tarefas": [
+     "Diferença prática entre Node2D e Control",
+     "Âncoras, offsets e layout presets",
+     "Exercício: HUD que se comporta bem ao redimensionar a janela"
+    ],
+    "refs": [
+     "c:Control",
+     "d:size and anchors",
+     "y:godot 4 control ancoras ui"
+    ]
+   },
+   {
+    "id": "containers",
+    "titulo": "Containers",
+    "tarefas": [
+     "VBox, HBox, Margin, Grid, Center e PanelContainer",
+     "Size flags: expand e fill",
+     "Exercício: menu que funciona em três resoluções diferentes"
+    ],
+    "refs": [
+     "c:Container",
+     "d:using containers",
+     "y:godot 4 containers ui responsiva"
+    ]
+   },
+   {
+    "id": "theme-i-tema-do-projeto",
+    "titulo": "Theme I: tema do projeto",
+    "tarefas": [
+     "Criar um recurso Theme e aplicá-lo na raiz da interface",
+     "StyleBoxTexture com nine-patch para caixas em pixel art",
+     "Padronizar botão, painel e barra de progresso"
+    ],
+    "refs": [
+     "c:Theme",
+     "d:gui skinning",
+     "y:godot 4 theme nine patch pixel art"
+    ]
+   },
+   {
+    "id": "theme-ii-tipografia",
+    "titulo": "Theme II: tipografia",
+    "tarefas": [
+     "Escolher fonte bitmap ou TTF pixel com antialiasing desligado",
+     "Usar tamanhos múltiplos da base para o texto não borrar",
+     "Testar legibilidade na resolução base e em tela cheia"
+    ],
+    "refs": [
+     "c:FontFile",
+     "d:using fonts",
+     "y:godot 4 fonte pixel art ui"
+    ]
+   },
+   {
+    "id": "richtextlabel-e-bbcode",
+    "titulo": "RichTextLabel e BBCode",
+    "tarefas": [
+     "Cores, ondulação, tremor e imagens inline no texto",
+     "visible_ratio e visible_characters para efeito de digitação",
+     "Exercício: texto que revela caractere a caractere"
+    ],
+    "refs": [
+     "c:RichTextLabel",
+     "d:bbcode in richtextlabel",
+     "y:godot 4 typewriter effect texto"
+    ]
+   },
+   {
+    "id": "hud",
+    "titulo": "HUD",
+    "tarefas": [
+     "Barra de vida, moedas e item equipado",
+     "Ligar tudo pelo EventBus, sem o jogador conhecer o HUD",
+     "Animar a barra de vida com tween"
+    ],
+    "refs": [
+     "c:ProgressBar",
+     "y:godot 4 barra de vida hud"
+    ]
+   },
+   {
+    "id": "pausa",
+    "titulo": "Pausa",
+    "tarefas": [
+     "get_tree().paused e o process_mode de cada nó",
+     "Menu de pausa com retomar, opções e sair",
+     "Garantir que o menu continua respondendo com o jogo pausado"
+    ],
+    "refs": [
+     "d:pausing games",
+     "c:SceneTree",
+     "y:godot 4 menu de pausa"
+    ]
+   },
+   {
+    "id": "inventario-na-tela-i",
+    "titulo": "Inventário na tela I",
+    "tarefas": [
+     "Grid de slots gerado por código a partir do InventoryResource",
+     "Seleção de slot e painel de descrição do item",
+     "Atualizar a tela quando o inventário mudar, via sinal"
+    ],
+    "refs": [
+     "c:GridContainer",
+     "y:godot 4 inventory ui grid slots"
+    ]
+   },
+   {
+    "id": "inventario-na-tela-ii",
+    "titulo": "Inventário na tela II",
+    "tarefas": [
+     "Usar, descartar e mover item entre slots",
+     "Estados visuais: vazio, hover, selecionado e desabilitado",
+     "Testar com inventário cheio e com pilhas grandes"
+    ],
+    "refs": [
+     "d:drag and drop",
+     "y:godot 4 inventory drag and drop"
+    ]
+   },
+   {
+    "id": "foco-e-navegacao-por-controle",
+    "titulo": "Foco e navegação por controle",
+    "tarefas": [
+     "focus_neighbor, grab_focus e ordem de navegação",
+     "Percorrer a interface inteira só com teclado",
+     "Repetir o teste só com gamepad"
+    ],
+    "refs": [
+     "d:gui navigation",
+     "c:Control",
+     "y:godot 4 ui navegacao controle gamepad"
+    ]
+   },
+   {
+    "id": "caixa-de-dialogo-i",
+    "titulo": "Caixa de diálogo I",
+    "tarefas": [
+     "Layout: painel, retrato, nome, texto e indicador de continuar",
+     "Efeito de digitação com velocidade configurável",
+     "Ajustar o painel para caber falas curtas e longas"
+    ],
+    "refs": [
+     "c:RichTextLabel",
+     "y:godot 4 caixa de dialogo tutorial"
+    ]
+   },
+   {
+    "id": "caixa-de-dialogo-ii",
+    "titulo": "Caixa de diálogo II",
+    "tarefas": [
+     "Pular a digitação, avançar e enfileirar várias falas",
+     "Bloquear o movimento do jogador durante a conversa",
+     "Devolver o controle corretamente ao terminar"
+    ],
+    "refs": [
+     "y:godot 4 dialogue system fila pular texto",
+     "c:Timer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "npcs-e-dialogo",
+  "nome": "NPCs e diálogo",
+  "cor": "--f4",
+  "meta": "Do NPC parado ao NPC que reage ao que você fez. Aqui nasce o sistema de flags do mundo.",
+  "semanas": [
+   {
+    "id": "npc-basico",
+    "titulo": "NPC básico",
+    "tarefas": [
+     "Cena de NPC com sprite, colisão e Area2D de interação",
+     "Sinal quando o jogador entra e sai do alcance",
+     "NPC que vira para o jogador ao ser abordado"
+    ],
+    "refs": [
+     "c:Area2D",
+     "y:godot 4 npc interacao area2d"
+    ]
+   },
+   {
+    "id": "interacao",
+    "titulo": "Interação",
+    "tarefas": [
+     "Prompt de 'pressione E' aparecendo acima do NPC",
+     "Escolher o interagível mais próximo quando há vários",
+     "Interface comum de interação para NPC, baú e placa"
+    ],
+    "refs": [
+     "y:godot 4 prompt pressione e interagir",
+     "c:Node2D"
+    ]
+   },
+   {
+    "id": "estrutura-de-dados-do-dialogo",
+    "titulo": "Estrutura de dados do diálogo",
+    "tarefas": [
+     "DialogueLine com falante, texto e retrato",
+     "DialogueResource com a lista de linhas",
+     "Criar três conversas completas como .tres"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 dialogue resource sistema"
+    ]
+   },
+   {
+    "id": "dialogo-linear-rodando",
+    "titulo": "Diálogo linear rodando",
+    "tarefas": [
+     "DialogueManager que recebe um DialogueResource e alimenta a caixa",
+     "Conversa do início ao fim com bloqueio de movimento",
+     "Sinal de diálogo_terminado para quem precisar reagir"
+    ],
+    "refs": [
+     "y:godot 4 dialogue manager autoload",
+     "d:singletons autoload"
+    ]
+   },
+   {
+    "id": "ramificacoes",
+    "titulo": "Ramificações",
+    "tarefas": [
+     "Nó de escolha com opções e destino de cada uma",
+     "Interface de escolha navegável por teclado e controle",
+     "Montar uma conversa com três finais diferentes"
+    ],
+    "refs": [
+     "y:godot 4 dialogo com escolhas ramificado",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "condicoes",
+    "titulo": "Condições",
+    "tarefas": [
+     "Linha ou opção que só aparece se uma condição for verdadeira",
+     "Avaliador de condições explícito, sem eval mágico",
+     "Testar: opção que só existe se o jogador tiver certo item"
+    ],
+    "refs": [
+     "y:godot 4 dialogo condicional flags",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "acoes-a-partir-do-dialogo",
+    "titulo": "Ações a partir do diálogo",
+    "tarefas": [
+     "Dar item, remover item, tocar som e mudar flag",
+     "Ações modeladas como Resource para criar sem programar",
+     "Encadear várias ações numa única linha de fala"
+    ],
+    "refs": [
+     "y:godot 4 dialogo dispara evento dar item",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "flags-do-mundo",
+    "titulo": "Flags do mundo",
+    "tarefas": [
+     "Dicionário global de flags no GameState, incluído no save",
+     "Convenção de nomes, por exemplo vila_ponte_consertada",
+     "Painel de depuração para ver e alterar flags em tempo real"
+    ],
+    "refs": [
+     "y:godot 4 sistema de flags global game state",
+     "c:Dictionary"
+    ]
+   },
+   {
+    "id": "npc-com-estado",
+    "titulo": "NPC com estado",
+    "tarefas": [
+     "Escolher o diálogo conforme flags e missões ativas",
+     "Fala de primeira vez, fala repetida e fala pós-missão",
+     "Testar recarregar o save e conferir que o NPC lembra"
+    ],
+    "refs": [
+     "y:godot 4 npc dialogo muda com missao",
+     "d:singletons autoload"
+    ]
+   },
+   {
+    "id": "apresentacao-da-fala",
+    "titulo": "Apresentação da fala",
+    "tarefas": [
+     "Retratos com expressões trocadas por linha",
+     "Som de fala por caractere e pausa automática na pontuação",
+     "Efeitos de BBCode para ênfase em palavras"
+    ],
+    "refs": [
+     "c:AudioStreamPlayer",
+     "y:godot 4 retratos e som de fala dialogo"
+    ]
+   },
+   {
+    "id": "dialogic-instalar-e-testar",
+    "titulo": "Dialogic: instalar e testar",
+    "tarefas": [
+     "Instalar o addon pela Asset Store do editor",
+     "Refazer uma conversa existente inteiramente no Dialogic",
+     "Testar ramificação e condição dentro dele"
+    ],
+    "refs": [
+     "y:dialogic 2 godot 4 tutorial",
+     "d:asset library"
+    ]
+   },
+   {
+    "id": "dialogic-ou-solucao-propria",
+    "titulo": "Dialogic ou solução própria",
+    "tarefas": [
+     "Comparar custo de manutenção, controle e integração com suas flags",
+     "Escrever a decisão e o motivo no documento do projeto",
+     "Migrar o que for necessário e apagar o resto"
+    ],
+    "refs": [
+     "y:dialogic vs sistema de dialogo proprio",
+     "d:best practices"
+    ]
+   },
+   {
+    "id": "rotina-de-npc",
+    "titulo": "Rotina de NPC",
+    "tarefas": [
+     "Patrulha por pontos com tempo de espera",
+     "Pausar a rotina durante o diálogo e retomar depois",
+     "Evitar que o NPC empurre ou trave o jogador"
+    ],
+    "refs": [
+     "c:PathFollow2D",
+     "y:godot 4 npc patrulha rotina"
+    ]
+   },
+   {
+    "id": "tempo-do-mundo",
+    "titulo": "Tempo do mundo",
+    "tarefas": [
+     "Relógio de jogo com hora, dia e velocidade configurável",
+     "Ciclo dia/noite lógico salvo junto do jogo",
+     "NPC que muda de lugar conforme o horário"
+    ],
+    "refs": [
+     "c:Timer",
+     "y:godot 4 ciclo dia e noite 2d"
+    ]
+   },
+   {
+    "id": "projeto-vila-viva-montar",
+    "titulo": "Projeto Vila Viva: montar",
+    "tarefas": [
+     "Quatro NPCs com personalidade e diálogos ramificados",
+     "Pelo menos dois deles reagindo a flags"
+    ],
+    "refs": [
+     "y:godot 4 rpg vila npcs tutorial",
+     "d:scene organization"
+    ]
+   },
+   {
+    "id": "projeto-vila-viva-fechar",
+    "titulo": "Projeto Vila Viva: fechar",
+    "tarefas": [
+     "Tudo persistindo no save",
+     "Testar salvar no meio de uma conversa e recarregar",
+     "Corrigir o que quebrar nesse teste"
+    ],
+    "refs": [
+     "d:saving games",
+     "y:godot 4 salvar estado de dialogo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "missoes",
+  "nome": "Missões",
+  "cor": "--f5",
+  "meta": "O sistema que transforma um mapa bonito em jogo: objetivos, progresso, cadeias e diário.",
+  "semanas": [
+   {
+    "id": "modelar-a-missao",
+    "titulo": "Modelar a missão",
+    "tarefas": [
+     "QuestResource com id, título, descrição, objetivos, recompensas e pré-requisitos",
+     "Rascunhar três missões no papel antes de escrever código",
+     "Definir como uma missão é identificada de forma única"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 quest system resource"
+    ]
+   },
+   {
+    "id": "objetivos-como-resource",
+    "titulo": "Objetivos como Resource",
+    "tarefas": [
+     "Classe base QuestObjective e subclasses por tipo",
+     "Campos comuns: descrição, progresso, meta e concluído",
+     "Sinal de objetivo concluído"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 quest objectives estrutura"
+    ]
+   },
+   {
+    "id": "questmanager",
+    "titulo": "QuestManager",
+    "tarefas": [
+     "Autoload com iniciar, atualizar, concluir e falhar missão",
+     "Sinais: missao_iniciada, objetivo_atualizado e missao_concluida",
+     "Lista de missões ativas e concluídas em memória"
+    ],
+    "refs": [
+     "d:singletons autoload",
+     "y:godot 4 quest manager autoload"
+    ]
+   },
+   {
+    "id": "estados-da-missao",
+    "titulo": "Estados da missão",
+    "tarefas": [
+     "Indisponível, disponível, ativa, concluída e falhada",
+     "Definir as transições permitidas entre estados",
+     "Impedir iniciar duas vezes a mesma missão"
+    ],
+    "refs": [
+     "y:godot 4 quest states maquina de estados",
+     "d:finite state machine"
+    ]
+   },
+   {
+    "id": "objetivo-coletar",
+    "titulo": "Objetivo: coletar",
+    "tarefas": [
+     "Ouvir o EventBus de item coletado e atualizar o progresso",
+     "Contar itens que o jogador já tinha antes de aceitar a missão",
+     "Consumir ou não os itens ao entregar: decidir e implementar"
+    ],
+    "refs": [
+     "y:godot 4 quest coletar itens objetivo",
+     "d:signals"
+    ]
+   },
+   {
+    "id": "objetivo-conversar",
+    "titulo": "Objetivo: conversar",
+    "tarefas": [
+     "Marcar o objetivo ao terminar um diálogo específico",
+     "Garantir que só conta o diálogo certo do NPC certo"
+    ],
+    "refs": [
+     "y:godot 4 quest falar com npc objetivo",
+     "d:signals"
+    ]
+   },
+   {
+    "id": "objetivo-derrotar",
+    "titulo": "Objetivo: derrotar",
+    "tarefas": [
+     "Contador por tipo de inimigo",
+     "Deixar a integração pronta para a fase de combate"
+    ],
+    "refs": [
+     "y:godot 4 quest contador de inimigos",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "objetivo-chegar-a-um-local",
+    "titulo": "Objetivo: chegar a um local",
+    "tarefas": [
+     "Area2D de gatilho vinculada ao objetivo",
+     "Gatilho que só vale se a missão estiver ativa"
+    ],
+    "refs": [
+     "c:Area2D",
+     "y:godot 4 quest chegar ao local trigger"
+    ]
+   },
+   {
+    "id": "cadeias-e-pre-requisitos",
+    "titulo": "Cadeias e pré-requisitos",
+    "tarefas": [
+     "Missão que só abre com outra concluída ou com certa flag",
+     "Desenhar a árvore de missões do jogo inteiro",
+     "Validar que não existe dependência circular"
+    ],
+    "refs": [
+     "y:godot 4 cadeia de missoes pre requisitos",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "recompensas",
+    "titulo": "Recompensas",
+    "tarefas": [
+     "Itens, XP, moedas, flags e novos diálogos",
+     "Entrega de recompensa com inventário cheio: tratar o caso",
+     "Feedback visual da recompensa recebida"
+    ],
+    "refs": [
+     "y:godot 4 recompensa de missao itens xp",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "diario-i-lista",
+    "titulo": "Diário I: lista",
+    "tarefas": [
+     "Tela com missões ativas e concluídas",
+     "Ordenação e filtro por região ou tipo"
+    ],
+    "refs": [
+     "c:ItemList",
+     "y:godot 4 diario de missoes ui"
+    ]
+   },
+   {
+    "id": "diario-ii-detalhe",
+    "titulo": "Diário II: detalhe",
+    "tarefas": [
+     "Objetivos com barra de progresso",
+     "Rastrear uma missão e mostrá-la no HUD"
+    ],
+    "refs": [
+     "y:godot 4 quest tracker no hud",
+     "c:ProgressBar"
+    ]
+   },
+   {
+    "id": "indicadores-no-mundo",
+    "titulo": "Indicadores no mundo",
+    "tarefas": [
+     "Ícone acima do NPC que oferece ou recebe missão",
+     "Marcador de destino na borda da tela",
+     "Ícone que muda quando o objetivo é concluído"
+    ],
+    "refs": [
+     "y:godot 4 icone de missao acima do npc",
+     "c:Control"
+    ]
+   },
+   {
+    "id": "missoes-no-save",
+    "titulo": "Missões no save",
+    "tarefas": [
+     "Serializar estado e progresso de cada missão",
+     "Carregar sem quebrar quando uma missão for alterada depois",
+     "Testar save antigo com missão nova adicionada"
+    ],
+    "refs": [
+     "d:saving games",
+     "y:godot 4 salvar progresso de missoes"
+    ]
+   },
+   {
+    "id": "projeto-primeira-missao-montar",
+    "titulo": "Projeto Primeira Missão: montar",
+    "tarefas": [
+     "Uma missão real ligando NPC, coleta, local e recompensa",
+     "Diálogos diferentes antes, durante e depois"
+    ],
+    "refs": [
+     "y:godot 4 rpg quest tutorial completo",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "projeto-primeira-missao-fechar",
+    "titulo": "Projeto Primeira Missão: fechar",
+    "tarefas": [
+     "Testar do início ao fim sem travar",
+     "Salvar no meio da missão e recarregar",
+     "Corrigir tudo que aparecer"
+    ],
+    "refs": [
+     "y:godot 4 testar missao ponta a ponta bugs",
+     "d:overview of debugging tools"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "progressao-do-personagem",
+  "nome": "Progressão do personagem",
+  "cor": "--f6",
+  "meta": "Stats, níveis, equipamento e consumíveis: a base numérica do RPG, fechada antes de existir qualquer combate.",
+  "semanas": [
+   {
+    "id": "statsresource",
+    "titulo": "StatsResource",
+    "tarefas": [
+     "HP, MP, ataque, defesa, velocidade e sorte",
+     "Separar valores base dos valores atuais",
+     "Sinal quando um stat muda"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 rpg stats resource"
+    ]
+   },
+   {
+    "id": "modificadores",
+    "titulo": "Modificadores",
+    "tarefas": [
+     "Somar bônus planos e percentuais na ordem correta",
+     "Recalcular quando equipamento ou buff mudar",
+     "Exercício: conferir na mão se o cálculo bate"
+    ],
+    "refs": [
+     "y:godot 4 modificadores de atributos buffs",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "xp-e-nivel",
+    "titulo": "XP e nível",
+    "tarefas": [
+     "Escolher a fórmula da curva de XP e tabelar os 20 primeiros níveis",
+     "Ganhar XP e detectar a subida de nível",
+     "Tratar ganho de vários níveis de uma vez"
+    ],
+    "refs": [
+     "y:godot 4 sistema de experiencia curva de nivel",
+     "c:Curve"
+    ]
+   },
+   {
+    "id": "subida-de-nivel",
+    "titulo": "Subida de nível",
+    "tarefas": [
+     "Crescimento de stats por nível, definido em Resource",
+     "Cura ou não ao subir: decidir e implementar",
+     "Aviso visual e sonoro do level up"
+    ],
+    "refs": [
+     "y:godot 4 level up sistema rpg",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "equipamentos-modelo",
+    "titulo": "Equipamentos: modelo",
+    "tarefas": [
+     "EquipmentResource com slot, modificadores e requisitos",
+     "Definir os slots do jogo (arma, armadura, acessório)",
+     "Criar cinco equipamentos de teste"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 sistema de equipamentos"
+    ]
+   },
+   {
+    "id": "equipamentos-efeito",
+    "titulo": "Equipamentos: efeito",
+    "tarefas": [
+     "Equipar e desequipar refletindo nos stats na hora",
+     "Bloquear equipamento sem requisito de nível",
+     "Trocar o sprite do jogador, se o estilo pedir"
+    ],
+    "refs": [
+     "y:godot 4 equipar item altera atributos",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "consumiveis-e-efeitos-temporarios",
+    "titulo": "Consumíveis e efeitos temporários",
+    "tarefas": [
+     "Poção que cura e item que dá buff com duração",
+     "Efeito por turno, como veneno ou regeneração",
+     "Empilhar ou substituir efeitos: definir a regra"
+    ],
+    "refs": [
+     "c:Timer",
+     "y:godot 4 buff status effect duracao"
+    ]
+   },
+   {
+    "id": "marco-jogavel-personagem-que-evolui",
+    "titulo": "Marco jogável: personagem que evolui",
+    "tarefas": [
+     "Um mapa onde dá para ganhar XP, subir de nível, equipar e usar itens sem entrar em cena de teste",
+     "Jogar 15 minutos seguidos e anotar o que não deu vontade de repetir",
+     "Corrigir só o que impede jogar — o resto vira lista para depois"
+    ],
+    "refs": [
+     "y:vertical slice desenvolvimento de jogos",
+     "d:best practices"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "combate",
+  "nome": "Combate",
+  "cor": "--f9",
+  "meta": "Do formato escolhido à batalha que dá gosto de jogar. Escopo curto e fechado — combate é onde projeto solo afunda.",
+  "semanas": [
+   {
+    "id": "escolher-o-combate",
+    "titulo": "Escolher o combate",
+    "tarefas": [
+     "Prototipar no papel por turnos e tempo real",
+     "Escrever a decisão, o motivo e o escopo mínimo do combate",
+     "Cortar tudo que não couber nesse escopo"
+    ],
+    "refs": [
+     "y:turn based vs action rpg game design",
+     "d:best practices"
+    ]
+   },
+   {
+    "id": "combate-i-estrutura",
+    "titulo": "Combate I: estrutura",
+    "tarefas": [
+     "Cena de batalha com times aliado e inimigo",
+     "Entrada e saída da batalha",
+     "Estado global de 'em combate'"
+    ],
+    "refs": [
+     "y:godot 4 cena de batalha por turnos",
+     "d:change scenes manually"
+    ]
+   },
+   {
+    "id": "combate-ii-turnos",
+    "titulo": "Combate II: turnos",
+    "tarefas": [
+     "Fila de iniciativa baseada em velocidade",
+     "Ciclo de turno com início, ação e fim",
+     "Mostrar a ordem na tela"
+    ],
+    "refs": [
+     "y:godot 4 ordem de turnos iniciativa",
+     "d:finite state machine"
+    ]
+   },
+   {
+    "id": "combate-iii-acoes",
+    "titulo": "Combate III: ações",
+    "tarefas": [
+     "Atacar, defender, usar item, usar habilidade e fugir",
+     "Menu de ação navegável e seleção de alvo",
+     "Cancelar e voltar sem perder o turno"
+    ],
+    "refs": [
+     "y:godot 4 menu de acoes batalha",
+     "d:gui navigation"
+    ]
+   },
+   {
+    "id": "combate-iv-dano",
+    "titulo": "Combate IV: dano",
+    "tarefas": [
+     "Fórmula de dano usando ataque e defesa",
+     "Variação aleatória, crítico, acerto e erro",
+     "Testar valores extremos e evitar dano negativo"
+    ],
+    "refs": [
+     "y:formula de dano rpg game design",
+     "d:random number generation"
+    ]
+   },
+   {
+    "id": "combate-v-habilidades",
+    "titulo": "Combate V: habilidades",
+    "tarefas": [
+     "SkillResource com custo, alvo, efeito e animação",
+     "Habilidades de dano, de cura e de status",
+     "Aprender habilidade ao subir de nível"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 sistema de habilidades skill"
+    ]
+   },
+   {
+    "id": "combate-vi-ia-do-inimigo",
+    "titulo": "Combate VI: IA do inimigo",
+    "tarefas": [
+     "Escolha de ação por pesos conforme a situação",
+     "Curar quando estiver com pouca vida e focar o alvo mais fraco",
+     "Ajustar para não ficar nem burra nem injusta"
+    ],
+    "refs": [
+     "y:godot 4 ia de inimigo em batalha",
+     "c:RandomNumberGenerator"
+    ]
+   },
+   {
+    "id": "combate-vii-apresentacao",
+    "titulo": "Combate VII: apresentação",
+    "tarefas": [
+     "Números de dano subindo, flash e tremor",
+     "Pausa de impacto e ordem das animações",
+     "Deixar o ritmo do turno agradável"
+    ],
+    "refs": [
+     "c:Tween",
+     "y:godot 4 numeros de dano feedback batalha"
+    ]
+   },
+   {
+    "id": "combate-viii-fim-de-batalha",
+    "titulo": "Combate VIII: fim de batalha",
+    "tarefas": [
+     "Vitória com XP, moedas e loot",
+     "Derrota com game over ou retorno ao último ponto",
+     "Tela de resultado da batalha"
+    ],
+    "refs": [
+     "y:godot 4 vitoria derrota recompensa batalha",
+     "d:change scenes manually"
+    ]
+   },
+   {
+    "id": "inimigos-no-mundo",
+    "titulo": "Inimigos no mundo",
+    "tarefas": [
+     "Inimigo visível que percebe e persegue o jogador",
+     "Iniciar a batalha ao encostar, com transição de tela",
+     "Respawn e inimigos já derrotados no save"
+    ],
+    "refs": [
+     "c:NavigationAgent2D",
+     "y:godot 4 inimigo persegue jogador 2d"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "economia-e-balanceamento",
+  "nome": "Economia e balanceamento",
+  "cor": "--f10",
+  "meta": "Loot, loja e números que se sustentam. Termina na fatia vertical, onde tudo o que existe até aqui vira uma área jogável.",
+  "semanas": [
+   {
+    "id": "tabelas-de-loot",
+    "titulo": "Tabelas de loot",
+    "tarefas": [
+     "Sorteio com peso, quantidade variável e itens raros",
+     "LootTableResource reutilizável entre inimigos e baús",
+     "Testar a distribuição com muitos sorteios"
+    ],
+    "refs": [
+     "c:RandomNumberGenerator",
+     "y:godot 4 loot table peso aleatorio"
+    ]
+   },
+   {
+    "id": "economia",
+    "titulo": "Economia",
+    "tarefas": [
+     "Moeda, loja com compra e venda",
+     "Preços derivados da raridade, não digitados um a um",
+     "Impedir venda de item de missão"
+    ],
+    "refs": [
+     "y:godot 4 sistema de loja comprar vender",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "balanceamento",
+    "titulo": "Balanceamento",
+    "tarefas": [
+     "Planilha com progressão de stats, inimigos e preços",
+     "Verificar se o personagem de nível 5 vence o inimigo de nível 5",
+     "Ajustar a curva a partir dos números, não do achismo"
+    ],
+    "refs": [
+     "y:balanceamento de rpg planilha game design",
+     "d:best practices"
+    ]
+   },
+   {
+    "id": "bestiario",
+    "titulo": "Bestiário",
+    "tarefas": [
+     "Registro de inimigos vistos e derrotados",
+     "Revelar stats conforme o número de encontros"
+    ],
+    "refs": [
+     "y:godot 4 bestiario sistema registro",
+     "c:Resource"
+    ]
+   },
+   {
+    "id": "persistir-tudo",
+    "titulo": "Persistir tudo",
+    "tarefas": [
+     "Stats, nível, equipamento, habilidades, bestiário e economia no save",
+     "Testar um save antigo depois de adicionar campos novos"
+    ],
+    "refs": [
+     "d:saving games",
+     "y:godot 4 salvar atributos do jogador"
+    ]
+   },
+   {
+    "id": "fatia-vertical-montar",
+    "titulo": "Fatia vertical: montar",
+    "tarefas": [
+     "Uma área jogável com exploração, NPC, missão, inimigo e loja",
+     "Tudo conectado, nada em cena de teste isolada"
+    ],
+    "refs": [
+     "y:vertical slice game development",
+     "d:scene organization"
+    ]
+   },
+   {
+    "id": "fatia-vertical-fechar",
+    "titulo": "Fatia vertical: fechar",
+    "tarefas": [
+     "Jogar do começo ao fim sem travar",
+     "Anotar todos os bugs encontrados",
+     "Corrigir os que impedem terminar"
+    ],
+    "refs": [
+     "y:godot 4 testar e corrigir bugs jogo",
+     "d:overview of debugging tools"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eventos-aleatorios",
+  "nome": "Eventos aleatórios",
+  "cor": "--f7",
+  "meta": "Curta, porque a arquitetura já existe. O foco é aleatoriedade que parece intencional em vez de barulho.",
+  "semanas": [
+   {
+    "id": "aleatoriedade-controlada",
+    "titulo": "Aleatoriedade controlada",
+    "tarefas": [
+     "RandomNumberGenerator próprio com seed salva no jogo",
+     "Por que randomize() global atrapalha a reprodutibilidade",
+     "Reproduzir a mesma sequência duas vezes de propósito"
+    ],
+    "refs": [
+     "c:RandomNumberGenerator",
+     "d:random number generation",
+     "y:godot 4 random seed reprodutivel"
+    ]
+   },
+   {
+    "id": "sorteio-com-peso",
+    "titulo": "Sorteio com peso",
+    "tarefas": [
+     "Lista de pesos e escolha proporcional",
+     "Rodar 10.000 sorteios e conferir a distribuição",
+     "Função reutilizável para loot, eventos e diálogo"
+    ],
+    "refs": [
+     "y:godot 4 weighted random escolha com peso",
+     "c:RandomNumberGenerator"
+    ]
+   },
+   {
+    "id": "evitar-repeticao",
+    "titulo": "Evitar repetição",
+    "tarefas": [
+     "Sacola embaralhada em vez de sorteio puro",
+     "Cooldown por evento e pity timer para eventos raros",
+     "Testar 50 sorteios seguidos e ver se incomoda"
+    ],
+    "refs": [
+     "y:shuffle bag pity timer aleatoriedade jogos",
+     "c:RandomNumberGenerator"
+    ]
+   },
+   {
+    "id": "eventresource",
+    "titulo": "EventResource",
+    "tarefas": [
+     "Condições, peso, efeito e diálogo associado",
+     "Criar oito eventos como .tres",
+     "Eventos positivos, negativos e neutros"
+    ],
+    "refs": [
+     "c:Resource",
+     "y:godot 4 sistema de eventos aleatorios"
+    ]
+   },
+   {
+    "id": "disparadores",
+    "titulo": "Disparadores",
+    "tarefas": [
+     "Por tempo de jogo, por região, por passos dados e ao dormir",
+     "Impedir disparo durante diálogo, combate ou menu"
+    ],
+    "refs": [
+     "c:Timer",
+     "y:godot 4 encontro aleatorio trigger"
+    ]
+   },
+   {
+    "id": "limites",
+    "titulo": "Limites",
+    "tarefas": [
+     "Cooldown global e máximo de eventos por sessão",
+     "Prioridade entre eventos que competem",
+     "Evento de missão sempre ganha do aleatório"
+    ],
+    "refs": [
+     "y:godot 4 sistema de cooldown",
+     "c:Timer"
+    ]
+   },
+   {
+    "id": "integrar-e-testar",
+    "titulo": "Integrar e testar",
+    "tarefas": [
+     "Ligar eventos a diálogos, missões e loot",
+     "Jogar 30 minutos seguidos e anotar o que irritou",
+     "Ajustar pesos a partir dessa sessão"
+    ],
+    "refs": [
+     "y:game design eventos aleatorios balanceamento",
+     "d:overview of debugging tools"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "polimento-e-entrega",
+  "nome": "Polimento e entrega",
+  "cor": "--f8",
+  "meta": "O que separa um protótipo de um jogo: áudio, game feel, luz, opções, exportação e playtest com gente de verdade.",
+  "semanas": [
+   {
+    "id": "audio-i",
+    "titulo": "Áudio I",
+    "tarefas": [
+     "AudioStreamPlayer, AudioStreamPlayer2D e quando usar cada um",
+     "Buses Master, Música e SFX no painel de áudio",
+     "Volume por bus, salvo nas opções"
+    ],
+    "refs": [
+     "c:AudioStreamPlayer",
+     "d:audio buses",
+     "y:godot 4 audio buses tutorial"
+    ]
+   },
+   {
+    "id": "audio-ii",
+    "titulo": "Áudio II",
+    "tarefas": [
+     "Música em loop com ponto de loop correto",
+     "Transição suave entre músicas de áreas diferentes",
+     "Música que muda em combate e volta depois"
+    ],
+    "refs": [
+     "d:audio streams",
+     "y:godot 4 musica loop transicao entre areas"
+    ]
+   },
+   {
+    "id": "audio-iii",
+    "titulo": "Áudio III",
+    "tarefas": [
+     "SFX com variação de pitch para não cansar",
+     "Limitar sons simultâneos iguais",
+     "Som para cada ação principal da interface"
+    ],
+    "refs": [
+     "c:AudioStreamRandomizer",
+     "y:godot 4 sfx variacao de pitch"
+    ]
+   },
+   {
+    "id": "tween-e-sensacao",
+    "titulo": "Tween e sensação",
+    "tarefas": [
+     "create_tween, easing, sequências e execuções em paralelo",
+     "Aplicar em menus, barras e aparições",
+     "Substituir movimentos secos por transições"
+    ],
+    "refs": [
+     "c:Tween",
+     "d:tweening",
+     "y:godot 4 tween tutorial easing"
+    ]
+   },
+   {
+    "id": "impacto",
+    "titulo": "Impacto",
+    "tarefas": [
+     "Screen shake com intensidade e decaimento",
+     "Hitstop no acerto e flash de dano",
+     "GPUParticles2D para golpes e coletas"
+    ],
+    "refs": [
+     "c:GPUParticles2D",
+     "y:godot 4 screen shake hitstop game feel"
+    ]
+   },
+   {
+    "id": "luz-2d",
+    "titulo": "Luz 2D",
+    "tarefas": [
+     "PointLight2D, CanvasModulate e LightOccluder2D",
+     "Ciclo dia/noite visual ligado ao relógio do jogo",
+     "Interiores com iluminação própria"
+    ],
+    "refs": [
+     "c:PointLight2D",
+     "c:CanvasModulate",
+     "y:godot 4 luz 2d ciclo dia noite"
+    ]
+   },
+   {
+    "id": "shaders-i",
+    "titulo": "Shaders I",
+    "tarefas": [
+     "Estrutura de um canvas shader: uniforms, COLOR e TEXTURE",
+     "Escrever o primeiro shader do zero",
+     "Aplicar num sprite e controlar por código"
+    ],
+    "refs": [
+     "d:shading introduction",
+     "c:CanvasItem",
+     "y:godot 4 shader 2d basico"
+    ]
+   },
+   {
+    "id": "shaders-ii",
+    "titulo": "Shaders II",
+    "tarefas": [
+     "Flash branco de dano e dissolve na morte",
+     "Troca de paleta e contorno (outline)",
+     "Cuidado com shader que quebra o visual pixel-perfect"
+    ],
+    "refs": [
+     "d:canvas item shader",
+     "y:godot 4 shader flash dissolve outline"
+    ]
+   },
+   {
+    "id": "traducao",
+    "titulo": "Tradução",
+    "tarefas": [
+     "CSV de tradução importado pelo Godot e uso de tr()",
+     "Trocar o idioma em tempo real",
+     "Deixar todo texto novo já passando pela tradução"
+    ],
+    "refs": [
+     "d:internationalizing games",
+     "c:TranslationServer",
+     "y:godot 4 localizacao csv traducao"
+    ]
+   },
+   {
+    "id": "opcoes-e-acessibilidade",
+    "titulo": "Opções e acessibilidade",
+    "tarefas": [
+     "Volume por bus, tela cheia e escala de janela",
+     "Remapear controles em tempo de execução",
+     "Velocidade de texto e opção de pular animações"
+    ],
+    "refs": [
+     "d:input remapping",
+     "y:godot 4 menu de opcoes remapear controles"
+    ]
+   },
+   {
+    "id": "otimizacao",
+    "titulo": "Otimização",
+    "tarefas": [
+     "Profiler, contagem de draw calls e tempo de quadro",
+     "Tirar trabalho pesado do _process",
+     "Medir antes e depois de cada mudança"
+    ],
+    "refs": [
+     "d:optimization using servers",
+     "d:performance",
+     "y:godot 4 profiler otimizacao"
+    ]
+   },
+   {
+    "id": "exportar",
+    "titulo": "Exportar",
+    "tarefas": [
+     "Instalar templates de exportação e exportar para Windows e Linux",
+     "Ícone, nome e metadados do executável",
+     "Rodar em outra máquina e conferir os caminhos user://"
+    ],
+    "refs": [
+     "d:exporting projects",
+     "y:godot 4 exportar windows linux templates"
+    ]
+   },
+   {
+    "id": "playtest",
+    "titulo": "Playtest",
+    "tarefas": [
+     "Alguém joga sem você explicar nada",
+     "Anotar cada momento de dúvida ou travamento, sem se defender",
+     "Perguntar o que a pessoa achou que devia fazer"
+    ],
+    "refs": [
+     "y:como fazer playtest de jogo indie",
+     "y:como observar playtest sem interferir"
+    ]
+   },
+   {
+    "id": "iterar",
+    "titulo": "Iterar",
+    "tarefas": [
+     "Listar os problemas por gravidade",
+     "Corrigir os cinco mais graves",
+     "Repetir o playtest com outra pessoa"
+    ],
+    "refs": [
+     "y:priorizar bugs feedback playtest",
+     "y:triagem de bugs por gravidade"
+    ]
+   },
+   {
+    "id": "publicar",
+    "titulo": "Publicar",
+    "tarefas": [
+     "Página no itch.io com capa, GIFs e descrição",
+     "Build final testada uma última vez",
+     "Devlog contando o que você aprendeu em 134 semanas"
+    ],
+    "refs": [
+     "y:publicar jogo no itch.io tutorial",
+     "d:exporting projects"
+    ]
+   }
+  ]
+ }
+]</script>
+<script type="application/json" id="dadosMigracao">{"semanas":{"1":"instalar-e-conhecer-o-editor","2":"node-e-scene-o-modelo-mental","3":"instanciar-cenas","4":"gdscript-i-sintaxe-e-tipagem","5":"gdscript-ii-estruturas-de-dados","6":"ciclo-de-vida-e-delta","7":"entrada-do-jogador","8":"sinais-i","9":"sinais-ii-sinais-customizados","10":"referencias-e-organizacao","11":"projeto-pong-construir","12":"projeto-pong-fechar","13":"configuracao-pixel-perfect","14":"sprites-e-spritesheets","15":"characterbody2d-top-down","16":"colisoes","17":"tilemaplayer-i","18":"tilemaplayer-ii-terrenos","19":"profundidade-e-y-sort","20":"camera2d","21":"animatedsprite2d","22":"animationplayer","23":"maquina-de-estados-simples","24":"troca-de-cena-e-portais","25":"projeto-vila-mapa","26":"projeto-vila-fechar","27":"autoloads-i","28":"autoloads-ii-eventbus","29":"resources-i-o-conceito","30":"resources-ii-dados-sem-codigo","31":"resources-iii-carregar-e-listar","32":"composicao-com-nos","33":"maquina-de-estados-formal","34":"areas-gatilhos-e-deteccao","35":"grupos","36":"inventario-i-modelagem","37":"inventario-ii-logica","38":"save-load-i-arquivos","39":"save-load-ii-o-que-salvar","40":"save-load-iii-savemanager","41":"depuracao","42":"refatoracao-e-convencoes","43":"projeto-coleta-mundo-e-itens","44":"projeto-coleta-persistir","45":"nos-control-e-ancoras","46":"containers","47":"theme-i-tema-do-projeto","48":"theme-ii-tipografia","49":"richtextlabel-e-bbcode","50":"hud","51":"pausa","52":"inventario-na-tela-i","53":"inventario-na-tela-ii","54":"foco-e-navegacao-por-controle","55":"caixa-de-dialogo-i","56":"caixa-de-dialogo-ii","57":"npc-basico","58":"interacao","59":"estrutura-de-dados-do-dialogo","60":"dialogo-linear-rodando","61":"ramificacoes","62":"condicoes","63":"acoes-a-partir-do-dialogo","64":"flags-do-mundo","65":"npc-com-estado","66":"apresentacao-da-fala","67":"dialogic-instalar-e-testar","68":"dialogic-ou-solucao-propria","69":"rotina-de-npc","70":"tempo-do-mundo","71":"projeto-vila-viva-montar","72":"projeto-vila-viva-fechar","73":"modelar-a-missao","74":"objetivos-como-resource","75":"questmanager","76":"estados-da-missao","77":"objetivo-coletar","78":"objetivo-conversar","79":"objetivo-derrotar","80":"objetivo-chegar-a-um-local","81":"cadeias-e-pre-requisitos","82":"recompensas","83":"diario-i-lista","84":"diario-ii-detalhe","85":"indicadores-no-mundo","86":"missoes-no-save","87":"projeto-primeira-missao-montar","88":"projeto-primeira-missao-fechar","89":"statsresource","90":"modificadores","91":"xp-e-nivel","92":"subida-de-nivel","93":"equipamentos-modelo","94":"equipamentos-efeito","95":"consumiveis-e-efeitos-temporarios","96":"escolher-o-combate","97":"combate-i-estrutura","98":"combate-ii-turnos","99":"combate-iii-acoes","100":"combate-iv-dano","101":"combate-v-habilidades","102":"combate-vi-ia-do-inimigo","103":"combate-vii-apresentacao","104":"combate-viii-fim-de-batalha","105":"inimigos-no-mundo","106":"tabelas-de-loot","107":"economia","108":"balanceamento","109":"bestiario","110":"persistir-tudo","111":"fatia-vertical-montar","112":"fatia-vertical-fechar","113":"aleatoriedade-controlada","114":"sorteio-com-peso","115":"evitar-repeticao","116":"eventresource","117":"disparadores","118":"limites","119":"integrar-e-testar","120":"audio-i","121":"audio-ii","122":"audio-iii","123":"tween-e-sensacao","124":"impacto","125":"luz-2d","126":"shaders-i","127":"shaders-ii","128":"traducao","129":"opcoes-e-acessibilidade","130":"otimizacao","131":"exportar","132":"playtest","133":"iterar","134":"publicar"},"fases":{"0":"fundamentos-da-engine","1":"mundo-2d-e-pixel-art","2":"arquitetura-e-dados","3":"interface","4":"npcs-e-dialogo","5":"missoes","6":"progressao-do-personagem","7":"eventos-aleatorios","8":"polimento-e-entrega"}}</script>
+
 <script>
-const HORAS_SEM = 2;
+const HORAS_POR_SEMANA = 2;
+const SEMANAS_POR_ANO = 52;
+const MESES_POR_ANO = 12;
 
-const PLANO = [
-{n:"Fundamentos da engine", cor:"--f0", meta:"Parar de copiar tutorial e entender o modelo mental do Godot: cenas, nós, sinais e GDScript com tipagem.", s:[
- {t:"Instalar e conhecer o editor", x:["Baixar o Godot 4.7 (versão padrão; a .NET só se for usar C#)","Percorrer os docks: Cena, Sistema de Arquivos, Inspetor e Saída","Criar um projeto vazio com pastas /scenes, /scripts e /assets e rodar com F5"]},
- {t:"Node e Scene: o modelo mental", x:["Montar uma árvore Node2D > Sprite2D e observar o transform herdado","Salvar como .tscn e entender o que uma cena representa","Ler o capítulo Nodes and Scenes na documentação oficial"]},
- {t:"Instanciar cenas", x:["Criar uma cena reutilizável (uma moeda) e instanciar pelo editor","Instanciar por código com preload().instantiate() e add_child()","Exercício: espalhar 10 moedas em posições aleatórias ao iniciar"]},
- {t:"GDScript I: sintaxe e tipagem", x:["Variáveis tipadas, const e enum","Funções com parâmetros e retorno tipados","Exercício: função que calcula dano considerando defesa e imprime no Output"]},
- {t:"GDScript II: estruturas de dados", x:["Array e Dictionary: percorrer, filtrar e ordenar","Usar for, while e match","Exercício: inventário em Dictionary com adicionar e remover pelo console"]},
- {t:"Ciclo de vida e delta", x:["_ready, _process, _physics_process e _exit_tree","Entender por que multiplicar por delta","Exercício: sprite que gira e oscila em senoide"]},
- {t:"Entrada do jogador", x:["Configurar ações no Input Map em vez de teclas fixas no código","Diferença entre is_action_pressed e is_action_just_pressed","Exercício: mover um sprite nas 8 direções com a diagonal normalizada"]},
- {t:"Sinais I", x:["Conectar um sinal nativo pelo editor e por código com Callable","Entender como sinal desacopla quem avisa de quem reage","Exercício: botão que incrementa um contador em outro nó"]},
- {t:"Sinais II: sinais customizados", x:["Declarar signal com parâmetros e emitir","Conectar, desconectar e verificar com is_connected","Exercício: componente de vida que emite vida_alterada e morreu"]},
- {t:"Referências e organização", x:["@onready, @export, %NomeÚnico e get_node: quando usar cada um","Definir convenção de nomes e estrutura de pastas do projeto","Refatorar os exercícios anteriores usando @export no lugar de caminhos fixos"]},
- {t:"Projeto Pong: construir", x:["Bola com direção e velocidade, duas raquetes e paredes","Detecção de colisão e rebote","Reinício da bola ao sair da tela"]},
- {t:"Projeto Pong: fechar", x:["Placar na tela e condição de vitória","Adicionar um efeito sonoro","Exportar para desktop e rodar o executável fora do editor"]}
-]},
-{n:"Mundo 2D e pixel art", cor:"--f1", meta:"Deixar o projeto pixel-perfect desde o início e construir a base de exploração: movimento, tiles, câmera e animação.", s:[
- {t:"Configuração pixel-perfect", x:["Import padrão de texturas: filtro Nearest e mipmaps desligados","Stretch Mode canvas_items, Aspect keep e resolução base 320x180","Ativar snap de transformações 2D e anotar todas as configs num README"]},
- {t:"Sprites e spritesheets", x:["Sprite2D: region, hframes/vframes, offset e centralização","Cortar uma spritesheet e fixar o tamanho de tile do projeto (16x16)","Instalar Aseprite (ou LibreSprite/Piskel) e desenhar um tile de chão"]},
- {t:"CharacterBody2D top-down", x:["velocity somado a move_and_slide()","Normalizar o vetor de entrada antes de aplicar a velocidade","Exercício: andar em 8 direções sem ficar mais rápido na diagonal"]},
- {t:"Colisões", x:["CollisionShape2D, StaticBody2D e Area2D: quando usar cada um","Nomear collision layers e masks no Project Settings","Exercício: sala fechada com obstáculos intransponíveis"]},
- {t:"TileMapLayer I", x:["Criar um TileSet a partir de um atlas de imagem","Pintar o mapa e adicionar colisão física aos tiles","Entender por que o antigo nó TileMap foi substituído por TileMapLayer"]},
- {t:"TileMapLayer II: terrenos", x:["Configurar terrain sets e bitmask para autotile","Separar em camadas: chão, decoração e acima do jogador","Pintar um mapa de teste inteiro usando autotile"]},
- {t:"Profundidade e Y-sort", x:["Ativar y_sort_enabled e entender a ordenação por posição","Fazer árvores e telhados por onde o jogador passa atrás","Resolver o caso de objetos altos com mais de um tile"]},
- {t:"Camera2D", x:["limits, position smoothing e drag margins","Exercício: câmera que segue o jogador e trava nas bordas do mapa","Testar como a câmera se comporta na resolução base"]},
- {t:"AnimatedSprite2D", x:["Montar SpriteFrames com idle e caminhada nas 4 direções","Trocar a animação conforme a direção do movimento","Guardar a última direção para o idle correto"]},
- {t:"AnimationPlayer", x:["Keyframes de qualquer propriedade e trilha de chamada de método","Usar o sinal animation_finished","Decidir quando prefere AnimationPlayer em vez de AnimatedSprite2D"]},
- {t:"Máquina de estados simples", x:["Enum de estados IDLE e WALK com match no _physics_process","Mover a lógica de movimento para dentro dos estados","Adicionar um terceiro estado (correr ou interagir)"]},
- {t:"Troca de cena e portais", x:["change_scene_to_file e o problema de perder o estado do jogo","Área de portal que leva a outro mapa com posição de chegada","Fade simples entre os mapas"]},
- {t:"Projeto Vila: mapa", x:["Montar a vila com o tileset: casas, caminhos, cerca e água","Aplicar autotile e Y-sort em todo o mapa"]},
- {t:"Projeto Vila: fechar", x:["Jogador animado com colisões corretas","Dois mapas conectados por portal","Câmera limitada às bordas de cada mapa"]}
-]},
-{n:"Arquitetura e dados", cor:"--f2", meta:"A fase que decide se o RPG termina. Aqui entram autoloads, Resources e save — a base que evita reescrever tudo daqui a um ano.", s:[
- {t:"Autoloads I", x:["Criar o singleton GameState e entender a ordem de carregamento","Guardar dados que precisam sobreviver à troca de cena","Cuidado: o que NÃO deve virar autoload"]},
- {t:"Autoloads II: EventBus", x:["Criar um autoload que só declara sinais globais","Exercício: emitir moeda_coletada e ouvir do HUD sem referência direta","Comparar com a alternativa de acoplar os nós diretamente"]},
- {t:"Resources I: o conceito", x:["class_name + extends Resource + @export","Por que Resource é melhor que Dictionary solto para dados de RPG","Ler a documentação da classe Resource"]},
- {t:"Resources II: dados sem código", x:["Criar ItemResource com ícone, nome, descrição, empilhável e valor","Salvar 10 itens diferentes como .tres pelo Inspetor","Confirmar que dá para criar item novo sem escrever código"]},
- {t:"Resources III: carregar e listar", x:["load, preload e ResourceLoader: diferenças práticas","Varrer uma pasta com DirAccess e montar um banco de itens","Carregar o banco no início do jogo pelo GameState"]},
- {t:"Composição com nós", x:["Criar HealthComponent como nó reutilizável","Criar Hitbox e Hurtbox conversando por sinal","Aplicar os componentes no jogador e num objeto quebrável"]},
- {t:"Máquina de estados formal", x:["State como nó filho e StateMachine que delega enter/exit/update","Refatorar o jogador para o padrão","Comparar com a versão em enum e anotar prós e contras"]},
- {t:"Áreas, gatilhos e detecção", x:["body_entered e body_exited, monitoring e monitorable","Exercício: zona que troca a música ao entrar","Área de interação reutilizável"]},
- {t:"Grupos", x:["add_to_group e get_tree().get_nodes_in_group","Quando grupo resolve melhor que sinal","Exercício: pausar todos os inimigos de uma vez"]},
- {t:"Inventário I: modelagem", x:["InventorySlot com item e quantidade","InventoryResource com lista de slots","Definir regras de empilhamento e limite de espaço"]},
- {t:"Inventário II: lógica", x:["add_item, remove_item, has_item e contagem total","Tratar o caso de inventário cheio e de pilha parcial","Testar tudo pelo console antes de existir qualquer interface"]},
- {t:"Save/Load I: arquivos", x:["Diferença entre user:// e res://","FileAccess com JSON.stringify e JSON.parse","Salvar e reler um dicionário simples"]},
- {t:"Save/Load II: o que salvar", x:["Serializar Resources para dicionário em vez de salvar o .tres do jogador","Entender por que carregar .tres de save é risco de segurança","Definir a lista do que precisa ser salvo no seu jogo"]},
- {t:"Save/Load III: SaveManager", x:["Autoload com save(), load() e múltiplos slots","Campo de versão no save para permitir migração futura","Botão de salvar e carregar funcionando de verdade"]},
- {t:"Depuração", x:["Breakpoints, painel Debugger e Remote scene tree","print_debug, assert e monitores de desempenho","Provocar um erro de propósito e rastrear a origem"]},
- {t:"Refatoração e convenções", x:["Revisar tudo feito até aqui e padronizar nomes de nós, arquivos e sinais","Escrever um documento curto de convenções do projeto","Apagar código morto sem dó"]},
- {t:"Projeto Coleta: mundo e itens", x:["Itens espalhados pelo mapa que entram no inventário ao encostar","Todos os itens vindos de .tres, nenhum hardcoded"]},
- {t:"Projeto Coleta: persistir", x:["Salvar inventário, posição do jogador e itens já coletados","Recarregar o jogo e conferir que nada voltou a aparecer","Testar salvar, fechar o executável e abrir de novo"]}
-]},
-{n:"Interface", cor:"--f3", meta:"Control, temas e a caixa de diálogo. UI em pixel art tem armadilhas próprias: fonte, escala e nine-patch.", s:[
- {t:"Nós Control e âncoras", x:["Diferença prática entre Node2D e Control","Âncoras, offsets e layout presets","Exercício: HUD que se comporta bem ao redimensionar a janela"]},
- {t:"Containers", x:["VBox, HBox, Margin, Grid, Center e PanelContainer","Size flags: expand e fill","Exercício: menu que funciona em três resoluções diferentes"]},
- {t:"Theme I: tema do projeto", x:["Criar um recurso Theme e aplicá-lo na raiz da interface","StyleBoxTexture com nine-patch para caixas em pixel art","Padronizar botão, painel e barra de progresso"]},
- {t:"Theme II: tipografia", x:["Escolher fonte bitmap ou TTF pixel com antialiasing desligado","Usar tamanhos múltiplos da base para o texto não borrar","Testar legibilidade na resolução base e em tela cheia"]},
- {t:"RichTextLabel e BBCode", x:["Cores, ondulação, tremor e imagens inline no texto","visible_ratio e visible_characters para efeito de digitação","Exercício: texto que revela caractere a caractere"]},
- {t:"HUD", x:["Barra de vida, moedas e item equipado","Ligar tudo pelo EventBus, sem o jogador conhecer o HUD","Animar a barra de vida com tween"]},
- {t:"Pausa", x:["get_tree().paused e o process_mode de cada nó","Menu de pausa com retomar, opções e sair","Garantir que o menu continua respondendo com o jogo pausado"]},
- {t:"Inventário na tela I", x:["Grid de slots gerado por código a partir do InventoryResource","Seleção de slot e painel de descrição do item","Atualizar a tela quando o inventário mudar, via sinal"]},
- {t:"Inventário na tela II", x:["Usar, descartar e mover item entre slots","Estados visuais: vazio, hover, selecionado e desabilitado","Testar com inventário cheio e com pilhas grandes"]},
- {t:"Foco e navegação por controle", x:["focus_neighbor, grab_focus e ordem de navegação","Percorrer a interface inteira só com teclado","Repetir o teste só com gamepad"]},
- {t:"Caixa de diálogo I", x:["Layout: painel, retrato, nome, texto e indicador de continuar","Efeito de digitação com velocidade configurável","Ajustar o painel para caber falas curtas e longas"]},
- {t:"Caixa de diálogo II", x:["Pular a digitação, avançar e enfileirar várias falas","Bloquear o movimento do jogador durante a conversa","Devolver o controle corretamente ao terminar"]}
-]},
-{n:"NPCs e diálogo", cor:"--f4", meta:"Do NPC parado ao NPC que reage ao que você fez. Aqui nasce o sistema de flags do mundo.", s:[
- {t:"NPC básico", x:["Cena de NPC com sprite, colisão e Area2D de interação","Sinal quando o jogador entra e sai do alcance","NPC que vira para o jogador ao ser abordado"]},
- {t:"Interação", x:["Prompt de 'pressione E' aparecendo acima do NPC","Escolher o interagível mais próximo quando há vários","Interface comum de interação para NPC, baú e placa"]},
- {t:"Estrutura de dados do diálogo", x:["DialogueLine com falante, texto e retrato","DialogueResource com a lista de linhas","Criar três conversas completas como .tres"]},
- {t:"Diálogo linear rodando", x:["DialogueManager que recebe um DialogueResource e alimenta a caixa","Conversa do início ao fim com bloqueio de movimento","Sinal de diálogo_terminado para quem precisar reagir"]},
- {t:"Ramificações", x:["Nó de escolha com opções e destino de cada uma","Interface de escolha navegável por teclado e controle","Montar uma conversa com três finais diferentes"]},
- {t:"Condições", x:["Linha ou opção que só aparece se uma condição for verdadeira","Avaliador de condições explícito, sem eval mágico","Testar: opção que só existe se o jogador tiver certo item"]},
- {t:"Ações a partir do diálogo", x:["Dar item, remover item, tocar som e mudar flag","Ações modeladas como Resource para criar sem programar","Encadear várias ações numa única linha de fala"]},
- {t:"Flags do mundo", x:["Dicionário global de flags no GameState, incluído no save","Convenção de nomes, por exemplo vila_ponte_consertada","Painel de depuração para ver e alterar flags em tempo real"]},
- {t:"NPC com estado", x:["Escolher o diálogo conforme flags e missões ativas","Fala de primeira vez, fala repetida e fala pós-missão","Testar recarregar o save e conferir que o NPC lembra"]},
- {t:"Apresentação da fala", x:["Retratos com expressões trocadas por linha","Som de fala por caractere e pausa automática na pontuação","Efeitos de BBCode para ênfase em palavras"]},
- {t:"Dialogic: instalar e testar", x:["Instalar o addon pela Asset Store do editor","Refazer uma conversa existente inteiramente no Dialogic","Testar ramificação e condição dentro dele"]},
- {t:"Dialogic ou solução própria", x:["Comparar custo de manutenção, controle e integração com suas flags","Escrever a decisão e o motivo no documento do projeto","Migrar o que for necessário e apagar o resto"]},
- {t:"Rotina de NPC", x:["Patrulha por pontos com tempo de espera","Pausar a rotina durante o diálogo e retomar depois","Evitar que o NPC empurre ou trave o jogador"]},
- {t:"Tempo do mundo", x:["Relógio de jogo com hora, dia e velocidade configurável","Ciclo dia/noite lógico salvo junto do jogo","NPC que muda de lugar conforme o horário"]},
- {t:"Projeto Vila Viva: montar", x:["Quatro NPCs com personalidade e diálogos ramificados","Pelo menos dois deles reagindo a flags"]},
- {t:"Projeto Vila Viva: fechar", x:["Tudo persistindo no save","Testar salvar no meio de uma conversa e recarregar","Corrigir o que quebrar nesse teste"]}
-]},
-{n:"Missões", cor:"--f5", meta:"O sistema que transforma um mapa bonito em jogo: objetivos, progresso, cadeias e diário.", s:[
- {t:"Modelar a missão", x:["QuestResource com id, título, descrição, objetivos, recompensas e pré-requisitos","Rascunhar três missões no papel antes de escrever código","Definir como uma missão é identificada de forma única"]},
- {t:"Objetivos como Resource", x:["Classe base QuestObjective e subclasses por tipo","Campos comuns: descrição, progresso, meta e concluído","Sinal de objetivo concluído"]},
- {t:"QuestManager", x:["Autoload com iniciar, atualizar, concluir e falhar missão","Sinais: missao_iniciada, objetivo_atualizado e missao_concluida","Lista de missões ativas e concluídas em memória"]},
- {t:"Estados da missão", x:["Indisponível, disponível, ativa, concluída e falhada","Definir as transições permitidas entre estados","Impedir iniciar duas vezes a mesma missão"]},
- {t:"Objetivo: coletar", x:["Ouvir o EventBus de item coletado e atualizar o progresso","Contar itens que o jogador já tinha antes de aceitar a missão","Consumir ou não os itens ao entregar: decidir e implementar"]},
- {t:"Objetivo: conversar", x:["Marcar o objetivo ao terminar um diálogo específico","Garantir que só conta o diálogo certo do NPC certo"]},
- {t:"Objetivo: derrotar", x:["Contador por tipo de inimigo","Deixar a integração pronta para a fase de combate"]},
- {t:"Objetivo: chegar a um local", x:["Area2D de gatilho vinculada ao objetivo","Gatilho que só vale se a missão estiver ativa"]},
- {t:"Cadeias e pré-requisitos", x:["Missão que só abre com outra concluída ou com certa flag","Desenhar a árvore de missões do jogo inteiro","Validar que não existe dependência circular"]},
- {t:"Recompensas", x:["Itens, XP, moedas, flags e novos diálogos","Entrega de recompensa com inventário cheio: tratar o caso","Feedback visual da recompensa recebida"]},
- {t:"Diário I: lista", x:["Tela com missões ativas e concluídas","Ordenação e filtro por região ou tipo"]},
- {t:"Diário II: detalhe", x:["Objetivos com barra de progresso","Rastrear uma missão e mostrá-la no HUD"]},
- {t:"Indicadores no mundo", x:["Ícone acima do NPC que oferece ou recebe missão","Marcador de destino na borda da tela","Ícone que muda quando o objetivo é concluído"]},
- {t:"Missões no save", x:["Serializar estado e progresso de cada missão","Carregar sem quebrar quando uma missão for alterada depois","Testar save antigo com missão nova adicionada"]},
- {t:"Projeto Primeira Missão: montar", x:["Uma missão real ligando NPC, coleta, local e recompensa","Diálogos diferentes antes, durante e depois"]},
- {t:"Projeto Primeira Missão: fechar", x:["Testar do início ao fim sem travar","Salvar no meio da missão e recarregar","Corrigir tudo que aparecer"]}
-]},
-{n:"Mecânicas de RPG", cor:"--f6", meta:"Stats, progressão, equipamento, combate, loot e economia. A fase mais longa — e a que mais se beneficia da arquitetura da Fase 2.", s:[
- {t:"StatsResource", x:["HP, MP, ataque, defesa, velocidade e sorte","Separar valores base dos valores atuais","Sinal quando um stat muda"]},
- {t:"Modificadores", x:["Somar bônus planos e percentuais na ordem correta","Recalcular quando equipamento ou buff mudar","Exercício: conferir na mão se o cálculo bate"]},
- {t:"XP e nível", x:["Escolher a fórmula da curva de XP e tabelar os 20 primeiros níveis","Ganhar XP e detectar a subida de nível","Tratar ganho de vários níveis de uma vez"]},
- {t:"Subida de nível", x:["Crescimento de stats por nível, definido em Resource","Cura ou não ao subir: decidir e implementar","Aviso visual e sonoro do level up"]},
- {t:"Equipamentos: modelo", x:["EquipmentResource com slot, modificadores e requisitos","Definir os slots do jogo (arma, armadura, acessório)","Criar cinco equipamentos de teste"]},
- {t:"Equipamentos: efeito", x:["Equipar e desequipar refletindo nos stats na hora","Bloquear equipamento sem requisito de nível","Trocar o sprite do jogador, se o estilo pedir"]},
- {t:"Consumíveis e efeitos temporários", x:["Poção que cura e item que dá buff com duração","Efeito por turno, como veneno ou regeneração","Empilhar ou substituir efeitos: definir a regra"]},
- {t:"Escolher o combate", x:["Prototipar no papel por turnos e tempo real","Escrever a decisão, o motivo e o escopo mínimo do combate","Cortar tudo que não couber nesse escopo"]},
- {t:"Combate I: estrutura", x:["Cena de batalha com times aliado e inimigo","Entrada e saída da batalha","Estado global de 'em combate'"]},
- {t:"Combate II: turnos", x:["Fila de iniciativa baseada em velocidade","Ciclo de turno com início, ação e fim","Mostrar a ordem na tela"]},
- {t:"Combate III: ações", x:["Atacar, defender, usar item, usar habilidade e fugir","Menu de ação navegável e seleção de alvo","Cancelar e voltar sem perder o turno"]},
- {t:"Combate IV: dano", x:["Fórmula de dano usando ataque e defesa","Variação aleatória, crítico, acerto e erro","Testar valores extremos e evitar dano negativo"]},
- {t:"Combate V: habilidades", x:["SkillResource com custo, alvo, efeito e animação","Habilidades de dano, de cura e de status","Aprender habilidade ao subir de nível"]},
- {t:"Combate VI: IA do inimigo", x:["Escolha de ação por pesos conforme a situação","Curar quando estiver com pouca vida e focar o alvo mais fraco","Ajustar para não ficar nem burra nem injusta"]},
- {t:"Combate VII: apresentação", x:["Números de dano subindo, flash e tremor","Pausa de impacto e ordem das animações","Deixar o ritmo do turno agradável"]},
- {t:"Combate VIII: fim de batalha", x:["Vitória com XP, moedas e loot","Derrota com game over ou retorno ao último ponto","Tela de resultado da batalha"]},
- {t:"Inimigos no mundo", x:["Inimigo visível que percebe e persegue o jogador","Iniciar a batalha ao encostar, com transição de tela","Respawn e inimigos já derrotados no save"]},
- {t:"Tabelas de loot", x:["Sorteio com peso, quantidade variável e itens raros","LootTableResource reutilizável entre inimigos e baús","Testar a distribuição com muitos sorteios"]},
- {t:"Economia", x:["Moeda, loja com compra e venda","Preços derivados da raridade, não digitados um a um","Impedir venda de item de missão"]},
- {t:"Balanceamento", x:["Planilha com progressão de stats, inimigos e preços","Verificar se o personagem de nível 5 vence o inimigo de nível 5","Ajustar a curva a partir dos números, não do achismo"]},
- {t:"Bestiário", x:["Registro de inimigos vistos e derrotados","Revelar stats conforme o número de encontros"]},
- {t:"Persistir tudo", x:["Stats, nível, equipamento, habilidades, bestiário e economia no save","Testar um save antigo depois de adicionar campos novos"]},
- {t:"Fatia vertical: montar", x:["Uma área jogável com exploração, NPC, missão, inimigo e loja","Tudo conectado, nada em cena de teste isolada"]},
- {t:"Fatia vertical: fechar", x:["Jogar do começo ao fim sem travar","Anotar todos os bugs encontrados","Corrigir os que impedem terminar"]}
-]},
-{n:"Eventos aleatórios", cor:"--f7", meta:"Curta, porque a arquitetura já existe. O foco é aleatoriedade que parece intencional em vez de barulho.", s:[
- {t:"Aleatoriedade controlada", x:["RandomNumberGenerator próprio com seed salva no jogo","Por que randomize() global atrapalha a reprodutibilidade","Reproduzir a mesma sequência duas vezes de propósito"]},
- {t:"Sorteio com peso", x:["Lista de pesos e escolha proporcional","Rodar 10.000 sorteios e conferir a distribuição","Função reutilizável para loot, eventos e diálogo"]},
- {t:"Evitar repetição", x:["Sacola embaralhada em vez de sorteio puro","Cooldown por evento e pity timer para eventos raros","Testar 50 sorteios seguidos e ver se incomoda"]},
- {t:"EventResource", x:["Condições, peso, efeito e diálogo associado","Criar oito eventos como .tres","Eventos positivos, negativos e neutros"]},
- {t:"Disparadores", x:["Por tempo de jogo, por região, por passos dados e ao dormir","Impedir disparo durante diálogo, combate ou menu"]},
- {t:"Limites", x:["Cooldown global e máximo de eventos por sessão","Prioridade entre eventos que competem","Evento de missão sempre ganha do aleatório"]},
- {t:"Integrar e testar", x:["Ligar eventos a diálogos, missões e loot","Jogar 30 minutos seguidos e anotar o que irritou","Ajustar pesos a partir dessa sessão"]}
-]},
-{n:"Polimento e entrega", cor:"--f8", meta:"O que separa um protótipo de um jogo: áudio, game feel, luz, opções, exportação e playtest com gente de verdade.", s:[
- {t:"Áudio I", x:["AudioStreamPlayer, AudioStreamPlayer2D e quando usar cada um","Buses Master, Música e SFX no painel de áudio","Volume por bus, salvo nas opções"]},
- {t:"Áudio II", x:["Música em loop com ponto de loop correto","Transição suave entre músicas de áreas diferentes","Música que muda em combate e volta depois"]},
- {t:"Áudio III", x:["SFX com variação de pitch para não cansar","Limitar sons simultâneos iguais","Som para cada ação principal da interface"]},
- {t:"Tween e sensação", x:["create_tween, easing, sequências e execuções em paralelo","Aplicar em menus, barras e aparições","Substituir movimentos secos por transições"]},
- {t:"Impacto", x:["Screen shake com intensidade e decaimento","Hitstop no acerto e flash de dano","GPUParticles2D para golpes e coletas"]},
- {t:"Luz 2D", x:["PointLight2D, CanvasModulate e LightOccluder2D","Ciclo dia/noite visual ligado ao relógio do jogo","Interiores com iluminação própria"]},
- {t:"Shaders I", x:["Estrutura de um canvas shader: uniforms, COLOR e TEXTURE","Escrever o primeiro shader do zero","Aplicar num sprite e controlar por código"]},
- {t:"Shaders II", x:["Flash branco de dano e dissolve na morte","Troca de paleta e contorno (outline)","Cuidado com shader que quebra o visual pixel-perfect"]},
- {t:"Tradução", x:["CSV de tradução importado pelo Godot e uso de tr()","Trocar o idioma em tempo real","Deixar todo texto novo já passando pela tradução"]},
- {t:"Opções e acessibilidade", x:["Volume por bus, tela cheia e escala de janela","Remapear controles em tempo de execução","Velocidade de texto e opção de pular animações"]},
- {t:"Otimização", x:["Profiler, contagem de draw calls e tempo de quadro","Tirar trabalho pesado do _process","Medir antes e depois de cada mudança"]},
- {t:"Exportar", x:["Instalar templates de exportação e exportar para Windows e Linux","Ícone, nome e metadados do executável","Rodar em outra máquina e conferir os caminhos user://"]},
- {t:"Playtest", x:["Alguém joga sem você explicar nada","Anotar cada momento de dúvida ou travamento, sem se defender","Perguntar o que a pessoa achou que devia fazer"]},
- {t:"Iterar", x:["Listar os problemas por gravidade","Corrigir os cinco mais graves","Repetir o playtest com outra pessoa"]},
- {t:"Publicar", x:["Página no itch.io com capa, GIFs e descrição","Build final testada uma última vez","Devlog contando o que você aprendeu em 134 semanas"]}
-]}
-];
+/* Documentação oficial. O pt-br publica só "stable" (que resolve para 4.x).
+   Para fixar uma versão exata troque para locale "en" e versão "4.7". */
+const DOCS_LOCALE = "pt-br";
+const DOCS_VERSAO = "stable";
+const DOCS_BASE = "https://docs.godotengine.org/" + DOCS_LOCALE + "/" + DOCS_VERSAO + "/";
+const YOUTUBE_BUSCA = "https://www.youtube.com/results?search_query=";
 
-/* Referências por semana.
-   c: classe da documentação oficial · d: busca na documentação · y: busca no YouTube */
-const LINKS = {
-1:["d:introduction to godot","y:godot 4 instalação interface do editor"],
-2:["d:nodes and scenes","c:Node","y:godot 4 nodes e cenas explicado"],
-3:["d:instancing","c:PackedScene","y:godot 4 instanciar cena por codigo"],
-4:["d:gdscript basics","d:static typing gdscript","y:godot 4 gdscript tipagem estatica"],
-5:["c:Array","c:Dictionary","y:godot 4 array dictionary gdscript"],
-6:["d:node notifications","c:Node","y:godot 4 process vs physics process delta"],
-7:["c:Input","c:InputEvent","y:godot 4 input map acoes teclado"],
-8:["d:signals","c:Callable","y:godot 4 sinais signals tutorial"],
-9:["d:custom signals","c:Object","y:godot 4 sinal customizado gdscript"],
-10:["d:gdscript exports","d:project organization","y:godot 4 onready export unique name"],
-11:["d:2d movement overview","y:godot 4 pong tutorial completo"],
-12:["d:exporting projects","y:godot 4 exportar jogo para windows"],
-13:["d:pixel art","d:multiple resolutions","y:godot 4 pixel perfect setup projeto"],
-14:["c:Sprite2D","d:importing images","y:godot 4 importar spritesheet pixel art"],
-15:["c:CharacterBody2D","d:using character body 2d","y:godot 4 top down movement 2d"],
-16:["c:CollisionShape2D","d:collision layers and masks","y:godot 4 collision layers e masks"],
-17:["c:TileMapLayer","d:using tilesets","y:godot 4 tilemaplayer tileset colisao"],
-18:["c:TileSet","d:using tilemaps","y:godot 4 terrain autotile tilemaplayer"],
-19:["c:CanvasItem","d:y sort","y:godot 4 y sort profundidade 2d"],
-20:["c:Camera2D","d:camera2d","y:godot 4 camera2d limits smoothing"],
-21:["c:AnimatedSprite2D","c:SpriteFrames","y:godot 4 animatedsprite2d quatro direcoes"],
-22:["c:AnimationPlayer","d:animation introduction","y:godot 4 animationplayer tutorial"],
-23:["d:finite state machine","y:godot 4 state machine gdscript player"],
-24:["d:change scenes manually","c:SceneTree","y:godot 4 mudar de cena com transicao"],
-25:["d:using tilesets","y:godot 4 montar mapa top down tileset"],
-26:["c:Camera2D","y:godot 4 rpg exploracao prototipo 2d"],
-27:["d:singletons autoload","y:godot 4 autoload singleton explicado"],
-28:["d:signals","y:godot 4 event bus signal bus autoload"],
-29:["c:Resource","d:resources","y:godot 4 custom resource tutorial"],
-30:["d:creating custom resources","y:godot 4 resource item database rpg"],
-31:["c:ResourceLoader","c:DirAccess","y:godot 4 carregar resources de uma pasta"],
-32:["d:node composition","y:godot 4 composition health component"],
-33:["d:state design pattern","y:godot 4 state machine com nodes"],
-34:["c:Area2D","d:using area2d","y:godot 4 area2d trigger deteccao"],
-35:["d:groups","c:SceneTree","y:godot 4 groups tutorial"],
-36:["c:Resource","y:godot 4 inventory system resource"],
-37:["y:godot 4 inventory add remove stack","d:gdscript basics"],
-38:["c:FileAccess","c:JSON","y:godot 4 salvar jogo json"],
-39:["d:saving games","c:ResourceSaver","y:godot 4 save system com resources"],
-40:["d:saving games","y:godot 4 save manager multiplos slots"],
-41:["d:overview of debugging tools","d:debugger panel","y:godot 4 debugger breakpoints"],
-42:["d:gdscript style guide","d:best practices","y:boas praticas godot 4 organizacao projeto"],
-43:["c:Area2D","y:godot 4 coletar itens inventario"],
-44:["d:saving games","y:godot 4 salvar inventario e posicao"],
-45:["c:Control","d:size and anchors","y:godot 4 control ancoras ui"],
-46:["c:Container","d:using containers","y:godot 4 containers ui responsiva"],
-47:["c:Theme","d:gui skinning","y:godot 4 theme nine patch pixel art"],
-48:["c:FontFile","d:using fonts","y:godot 4 fonte pixel art ui"],
-49:["c:RichTextLabel","d:bbcode in richtextlabel","y:godot 4 typewriter effect texto"],
-50:["c:ProgressBar","y:godot 4 barra de vida hud"],
-51:["d:pausing games","c:SceneTree","y:godot 4 menu de pausa"],
-52:["c:GridContainer","y:godot 4 inventory ui grid slots"],
-53:["d:drag and drop","y:godot 4 inventory drag and drop"],
-54:["d:gui navigation","c:Control","y:godot 4 ui navegacao controle gamepad"],
-55:["c:RichTextLabel","y:godot 4 caixa de dialogo tutorial"],
-56:["y:godot 4 dialogue system fila pular texto","c:Timer"],
-57:["c:Area2D","y:godot 4 npc interacao area2d"],
-58:["y:godot 4 prompt pressione e interagir","c:Node2D"],
-59:["c:Resource","y:godot 4 dialogue resource sistema"],
-60:["y:godot 4 dialogue manager autoload","d:singletons autoload"],
-61:["y:godot 4 dialogo com escolhas ramificado"],
-62:["y:godot 4 dialogo condicional flags"],
-63:["y:godot 4 dialogo dispara evento dar item"],
-64:["y:godot 4 sistema de flags global game state","c:Dictionary"],
-65:["y:godot 4 npc dialogo muda com missao"],
-66:["c:AudioStreamPlayer","y:godot 4 retratos e som de fala dialogo"],
-67:["y:dialogic 2 godot 4 tutorial","d:asset library"],
-68:["y:dialogic vs sistema de dialogo proprio"],
-69:["c:PathFollow2D","y:godot 4 npc patrulha rotina"],
-70:["c:Timer","y:godot 4 ciclo dia e noite 2d"],
-71:["y:godot 4 rpg vila npcs tutorial"],
-72:["d:saving games","y:godot 4 salvar estado de dialogo"],
-73:["c:Resource","y:godot 4 quest system resource"],
-74:["c:Resource","y:godot 4 quest objectives estrutura"],
-75:["d:singletons autoload","y:godot 4 quest manager autoload"],
-76:["y:godot 4 quest states maquina de estados"],
-77:["y:godot 4 quest coletar itens objetivo"],
-78:["y:godot 4 quest falar com npc objetivo"],
-79:["y:godot 4 quest contador de inimigos"],
-80:["c:Area2D","y:godot 4 quest chegar ao local trigger"],
-81:["y:godot 4 cadeia de missoes pre requisitos"],
-82:["y:godot 4 recompensa de missao itens xp"],
-83:["c:ItemList","y:godot 4 diario de missoes ui"],
-84:["y:godot 4 quest tracker no hud"],
-85:["y:godot 4 icone de missao acima do npc"],
-86:["d:saving games","y:godot 4 salvar progresso de missoes"],
-87:["y:godot 4 rpg quest tutorial completo"],
-88:["y:godot 4 testar missao ponta a ponta bugs"],
-89:["c:Resource","y:godot 4 rpg stats resource"],
-90:["y:godot 4 modificadores de atributos buffs"],
-91:["y:godot 4 sistema de experiencia curva de nivel"],
-92:["y:godot 4 level up sistema rpg"],
-93:["c:Resource","y:godot 4 sistema de equipamentos"],
-94:["y:godot 4 equipar item altera atributos"],
-95:["c:Timer","y:godot 4 buff status effect duracao"],
-96:["y:turn based vs action rpg game design"],
-97:["y:godot 4 cena de batalha por turnos"],
-98:["y:godot 4 ordem de turnos iniciativa"],
-99:["y:godot 4 menu de acoes batalha"],
-100:["y:formula de dano rpg game design"],
-101:["c:Resource","y:godot 4 sistema de habilidades skill"],
-102:["y:godot 4 ia de inimigo em batalha"],
-103:["c:Tween","y:godot 4 numeros de dano feedback batalha"],
-104:["y:godot 4 vitoria derrota recompensa batalha"],
-105:["c:NavigationAgent2D","y:godot 4 inimigo persegue jogador 2d"],
-106:["c:RandomNumberGenerator","y:godot 4 loot table peso aleatorio"],
-107:["y:godot 4 sistema de loja comprar vender"],
-108:["y:balanceamento de rpg planilha game design"],
-109:["y:godot 4 bestiario sistema registro"],
-110:["d:saving games","y:godot 4 salvar atributos do jogador"],
-111:["y:vertical slice game development"],
-112:["y:godot 4 testar e corrigir bugs jogo"],
-113:["c:RandomNumberGenerator","d:random number generation","y:godot 4 random seed reprodutivel"],
-114:["y:godot 4 weighted random escolha com peso"],
-115:["y:shuffle bag pity timer aleatoriedade jogos"],
-116:["c:Resource","y:godot 4 sistema de eventos aleatorios"],
-117:["c:Timer","y:godot 4 encontro aleatorio trigger"],
-118:["y:godot 4 sistema de cooldown"],
-119:["y:game design eventos aleatorios balanceamento"],
-120:["c:AudioStreamPlayer","d:audio buses","y:godot 4 audio buses tutorial"],
-121:["d:audio streams","y:godot 4 musica loop transicao entre areas"],
-122:["c:AudioStreamRandomizer","y:godot 4 sfx variacao de pitch"],
-123:["c:Tween","d:tweening","y:godot 4 tween tutorial easing"],
-124:["c:GPUParticles2D","y:godot 4 screen shake hitstop game feel"],
-125:["c:PointLight2D","c:CanvasModulate","y:godot 4 luz 2d ciclo dia noite"],
-126:["d:shading introduction","c:CanvasItem","y:godot 4 shader 2d basico"],
-127:["d:canvas item shader","y:godot 4 shader flash dissolve outline"],
-128:["d:internationalizing games","c:TranslationServer","y:godot 4 localizacao csv traducao"],
-129:["d:input remapping","y:godot 4 menu de opcoes remapear controles"],
-130:["d:optimization using servers","d:performance","y:godot 4 profiler otimizacao"],
-131:["d:exporting projects","y:godot 4 exportar windows linux templates"],
-132:["y:como fazer playtest de jogo indie"],
-133:["y:priorizar bugs feedback playtest"],
-134:["y:publicar jogo no itch.io tutorial"]
-};
+const CHAVE_ESTADO = "godot-plano";
+const CHAVE_SYNC = "godot-plano-sync";
+const CHAVE_ESTADO_ANTIGA = "godot-plano-134";
+const VERSAO_ESTADO = 2;
+const ARQUIVO_GIST = "progresso-godot.json";
+const ATRASO_SALVAR_MS = 300;
+const ATRASO_ENVIO_MS = 4000;
 
-function refUrl(cod){
-  const tipo = cod.slice(0,1), q = cod.slice(2);
-  if(tipo==="c") return "https://docs.godotengine.org/en/stable/classes/class_"+q.toLowerCase()+".html";
-  if(tipo==="d") return "https://docs.godotengine.org/en/stable/search.html?q="+encodeURIComponent(q);
-  return "https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const ROTULO_REF = {c:"classe", d:"docs", y:"vídeo"};
+
+const $ = s => document.querySelector(s);
+
+function lerDados(id){
+  const el = document.getElementById(id);
+  try{ return JSON.parse(el.textContent); }
+  catch(erro){
+    $("#fases").innerHTML = '<p class="erro-dados">Os dados do plano (<code>' + id +
+      '</code>) não são JSON válido: ' + erro.message + '</p>';
+    throw erro;
+  }
 }
-function refTag(cod){
-  const t=cod.slice(0,1);
-  return t==="c" ? "classe" : t==="d" ? "docs" : "vídeo";
+
+const FASES = lerDados("dadosPlano");
+const MIGRACAO = lerDados("dadosMigracao");
+
+/* índices derivados: numeração global e ponteiro para a fase */
+let contador = 0;
+FASES.forEach((fase, indice) => {
+  fase.indice = indice;
+  fase.primeiraSemana = contador + 1;
+  fase.semanas.forEach(semana => { semana.numero = ++contador; semana.fase = fase; });
+  fase.ultimaSemana = contador;
+});
+const TOTAL_SEMANAS = contador;
+const TOTAL_HORAS = TOTAL_SEMANAS * HORAS_POR_SEMANA;
+
+/* ---------- referências ---------- */
+function urlRef(codigo){
+  const tipo = codigo.slice(0, 1), termo = codigo.slice(2);
+  if(tipo === "c") return DOCS_BASE + "classes/class_" + termo.toLowerCase() + ".html";
+  if(tipo === "d") return DOCS_BASE + "search.html?q=" + encodeURIComponent(termo);
+  return YOUTUBE_BUSCA + encodeURIComponent(termo);
 }
-function refsHtml(s){
-  if(!s.l || !s.l.length) return "";
-  return '<p class="refs">'+s.l.map(c=>
-    '<a class="ref" target="_blank" rel="noopener" href="'+refUrl(c)+'"><b>'+refTag(c)+'</b>'+c.slice(2)+'</a>'
-  ).join("")+'</p>';
+function htmlRefs(semana){
+  if(!semana.refs || !semana.refs.length) return "";
+  return '<p class="refs">' + semana.refs.map(codigo =>
+    '<a class="ref" target="_blank" rel="noopener" href="' + urlRef(codigo) + '"><b>' +
+    ROTULO_REF[codigo.slice(0, 1)] + '</b>' + codigo.slice(2) + '</a>'
+  ).join("") + '</p>';
 }
 
 /* ---------- estado ---------- */
-const CHAVE = "godot-plano-134";
-let estado = {feitas:{}, notas:{}, inicio:"", abertas:{}};
+const estadoVazio = () => ({versao:VERSAO_ESTADO, feitas:{}, notas:{}, inicio:"", abertas:{}, ts:0});
+let estado = estadoVazio();
 let salvarTimer = null;
 
-const $ = s => document.querySelector(s);
-const TOTAL_SEM = PLANO.reduce((a,f)=>a+f.s.length,0);
+const chaveTarefa = (semanaId, indice) => semanaId + "#" + indice;
+const feito = chave => !!estado.feitas[chave];
+const semanaFeita = semana => semana.tarefas.every((_, i) => feito(chaveTarefa(semana.id, i)));
 
-/* índices globais de semana */
-let idx = 0;
-PLANO.forEach((f,fi)=>{ f.i = fi; f.ini = idx; f.s.forEach((s,si)=>{ s.g = ++idx; s.fi = fi; s.si = si; s.l = LINKS[s.g] || []; }); });
+function proximaPendente(){
+  for(const fase of FASES) for(const semana of fase.semanas) if(!semanaFeita(semana)) return semana.numero;
+  return TOTAL_SEMANAS;
+}
 
-/* Camada de armazenamento.
+/* Converte o formato antigo (chaves t{semana}_{tarefa} e notas por índice de fase)
+   para os ids estáveis. Idempotente: chaves já migradas passam intactas. */
+function migrar(bruto){
+  if(!bruto || typeof bruto !== "object") return estadoVazio();
+  if(bruto.versao === VERSAO_ESTADO) return bruto;
+  const feitas = {};
+  for(const chave of Object.keys(bruto.feitas || {})){
+    const parte = /^t(\d+)_(\d+)$/.exec(chave);
+    const id = parte && MIGRACAO.semanas[parte[1]];
+    feitas[id ? chaveTarefa(id, parte[2]) : chave] = 1;
+  }
+  const porFase = origem => {
+    const destino = {};
+    for(const chave of Object.keys(origem || {})) destino[MIGRACAO.fases[chave] || chave] = origem[chave];
+    return destino;
+  };
+  return {
+    versao: VERSAO_ESTADO,
+    feitas,
+    notas: porFase(bruto.notas),
+    abertas: porFase(bruto.abertas),
+    inicio: bruto.inicio || "",
+    ts: bruto.ts || 0
+  };
+}
+
+/* Assinatura do que importa para decidir se vale enviar/avisar. */
+const assinatura = alvo => JSON.stringify([
+  Object.keys(alvo.feitas || {}).sort(), alvo.notas || {}, alvo.inicio || ""
+]);
+
+/* As marcações são monotônicas: somar os dois lados nunca perde trabalho.
+   Só as notas precisam de desempate por data. */
+function mesclar(local, remoto){
+  const maisNovo = (remoto.ts || 0) > (local.ts || 0) ? remoto : local;
+  return {
+    versao: VERSAO_ESTADO,
+    feitas: Object.assign({}, remoto.feitas, local.feitas),
+    notas: Object.assign({}, remoto.notas, maisNovo.notas),
+    inicio: local.inicio || remoto.inicio || "",
+    abertas: local.abertas,
+    ts: Date.now()
+  };
+}
+
+/* ---------- armazenamento ----------
    Baixado e aberto no navegador  -> localStorage (persiste para sempre na máquina).
    Dentro da pré-visualização     -> armazenamento do próprio ambiente.
    Nenhum dos dois disponível     -> memória, com aviso na tela. */
@@ -584,145 +2314,173 @@ const Armazem = {
   modo:"memoria", mem:null,
   detectar(){
     try{
-      const t="__teste_godot__";
-      localStorage.setItem(t,"1"); localStorage.removeItem(t);
-      this.modo="local"; return;
-    }catch(e){ /* sandbox bloqueou o localStorage */ }
-    if(window.storage && typeof window.storage.get==="function"){ this.modo="claude"; return; }
-    this.modo="memoria";
+      const teste = "__teste_godot__";
+      localStorage.setItem(teste, "1"); localStorage.removeItem(teste);
+      this.modo = "local"; return;
+    }catch(erro){ /* sandbox bloqueou o localStorage */ }
+    if(window.storage && typeof window.storage.get === "function"){ this.modo = "claude"; return; }
+    this.modo = "memoria";
   },
   async ler(){
-    if(this.modo==="local"){ try{ return localStorage.getItem(CHAVE); }catch(e){ return null; } }
-    if(this.modo==="claude"){ try{ const r=await window.storage.get(CHAVE); return r&&r.value?r.value:null; }catch(e){ return null; } }
+    if(this.modo === "local"){
+      try{ return localStorage.getItem(CHAVE_ESTADO) || localStorage.getItem(CHAVE_ESTADO_ANTIGA); }
+      catch(erro){ return null; }
+    }
+    if(this.modo === "claude"){
+      try{
+        const r = await window.storage.get(CHAVE_ESTADO) || await window.storage.get(CHAVE_ESTADO_ANTIGA);
+        return r && r.value ? r.value : null;
+      }catch(erro){ return null; }
+    }
     return this.mem;
   },
-  async gravar(txt){
-    if(this.modo==="local"){ try{ localStorage.setItem(CHAVE,txt); return true; }catch(e){ this.modo="memoria"; } }
-    else if(this.modo==="claude"){ try{ await window.storage.set(CHAVE,txt); return true; }catch(e){ this.modo="memoria"; } }
-    this.mem=txt; return false;
+  async gravar(texto){
+    if(this.modo === "local"){ try{ localStorage.setItem(CHAVE_ESTADO, texto); return true; }catch(erro){ this.modo = "memoria"; } }
+    else if(this.modo === "claude"){ try{ await window.storage.set(CHAVE_ESTADO, texto); return true; }catch(erro){ this.modo = "memoria"; } }
+    this.mem = texto; return false;
   },
   apagar(){
-    if(this.modo==="local"){ try{ localStorage.removeItem(CHAVE); }catch(e){} }
-    this.mem=null;
+    if(this.modo === "local"){ try{ localStorage.removeItem(CHAVE_ESTADO); localStorage.removeItem(CHAVE_ESTADO_ANTIGA); }catch(erro){} }
+    this.mem = null;
   },
   nome(){
-    return this.modo==="local" ? "localStorage deste navegador"
-         : this.modo==="claude" ? "armazenamento da pré-visualização"
+    return this.modo === "local" ? "localStorage deste navegador"
+         : this.modo === "claude" ? "armazenamento da pré-visualização"
          : "memória — nada será salvo";
   }
 };
 
 async function carregar(){
   Armazem.detectar();
-  const txt = await Armazem.ler();
-  if(txt){ try{ estado = Object.assign(estado, JSON.parse(txt)); }catch(e){} }
+  const texto = await Armazem.ler();
+  if(texto){ try{ estado = migrar(JSON.parse(texto)); }catch(erro){} }
   $("#modo").textContent = Armazem.nome();
-  if(Armazem.modo==="memoria") $("#avisoStore").style.display="block";
+  if(Armazem.modo === "memoria") $("#avisoStore").style.display = "block";
 }
+
 function salvar(){
   clearTimeout(salvarTimer);
   estado.ts = Date.now();
-  salvarTimer = setTimeout(async ()=>{
+  salvarTimer = setTimeout(async () => {
     const ok = await Armazem.gravar(JSON.stringify(estado));
     if(!ok){
-      $("#avisoStore").style.display="block";
+      $("#avisoStore").style.display = "block";
       $("#modo").textContent = Armazem.nome();
     }
     agendarEnvio();
-  }, 300);
+  }, ATRASO_SALVAR_MS);
+}
+
+async function aplicarEstado(novo){
+  estado = novo;
+  $("#inicio").value = estado.inicio || $("#inicio").value;
+  await Armazem.gravar(JSON.stringify(estado));
+  atualizar();
 }
 
 /* ---------- sincronização por gist ---------- */
-const CHAVE_SYNC = "godot-plano-134-sync";
-const ARQ_GIST = "progresso-godot.json";
 let sync = {token:"", gist:"", ativo:false};
 let envioTimer = null;
+let envioSuspenso = false;
 
-function lerSync(){ try{ const t=localStorage.getItem(CHAVE_SYNC); if(t) sync=Object.assign(sync,JSON.parse(t)); }catch(e){} }
-function gravarSync(){ try{ localStorage.setItem(CHAVE_SYNC, JSON.stringify(sync)); }catch(e){} }
-function syncEstado(e,txt){ const el=$("#syncEstado"); el.dataset.e=e; el.textContent=txt; }
-function syncLog(t){ $("#syncLog").textContent = t ? new Date().toLocaleTimeString("pt-BR")+" · "+t : ""; }
+function lerSync(){ try{ const t = localStorage.getItem(CHAVE_SYNC); if(t) sync = Object.assign(sync, JSON.parse(t)); }catch(erro){} }
+function gravarSync(){ try{ localStorage.setItem(CHAVE_SYNC, JSON.stringify(sync)); }catch(erro){} }
+function syncEstado(chave, texto){ const el = $("#syncEstado"); el.dataset.e = chave; el.textContent = texto; }
+function syncLog(texto){ $("#syncLog").textContent = texto ? new Date().toLocaleTimeString("pt-BR") + " · " + texto : ""; }
 
 async function gh(caminho, opcoes){
-  const r = await fetch("https://api.github.com"+caminho, Object.assign({
+  const resposta = await fetch("https://api.github.com" + caminho, Object.assign({
     headers:{
-      "Authorization":"Bearer "+sync.token,
+      "Authorization":"Bearer " + sync.token,
       "Accept":"application/vnd.github+json",
       "Content-Type":"application/json",
       "X-GitHub-Api-Version":"2022-11-28"
     }
-  }, opcoes||{}));
-  if(!r.ok){
-    const msg = r.status===401 ? "token inválido ou expirado"
-              : r.status===403 ? "sem permissão de gist neste token"
-              : r.status===404 ? "gist não encontrado nesta conta"
-              : "erro "+r.status;
-    throw new Error(msg);
+  }, opcoes || {}));
+  if(!resposta.ok){
+    throw new Error(
+      resposta.status === 401 ? "token inválido ou expirado" :
+      resposta.status === 403 ? "sem permissão de gist neste token" :
+      resposta.status === 404 ? "gist não encontrado nesta conta" :
+      "erro " + resposta.status
+    );
   }
-  return r.json();
+  return resposta.json();
 }
 
-async function enviarGist(){
+async function enviarGist(opcoes){
   const corpo = {
     description:"Plano de estudos Godot — progresso",
-    files:{ [ARQ_GIST]:{ content: JSON.stringify(estado,null,2) } }
+    files:{ [ARQUIVO_GIST]:{ content: JSON.stringify(estado, null, 2) } }
   };
-  let d;
+  const extra = (opcoes && opcoes.keepalive) ? {keepalive:true} : {};
+  let dados;
   if(sync.gist){
-    d = await gh("/gists/"+sync.gist, {method:"PATCH", body:JSON.stringify(corpo)});
+    dados = await gh("/gists/" + sync.gist, Object.assign({method:"PATCH", body:JSON.stringify(corpo)}, extra));
   }else{
     corpo.public = false;
-    d = await gh("/gists", {method:"POST", body:JSON.stringify(corpo)});
-    sync.gist = d.id;
-    $("#gid").value = d.id;
+    dados = await gh("/gists", Object.assign({method:"POST", body:JSON.stringify(corpo)}, extra));
+    sync.gist = dados.id;
+    $("#gid").value = dados.id;
   }
   gravarSync();
-  return d;
+  return dados;
 }
 
 async function baixarGist(){
-  const d = await gh("/gists/"+sync.gist);
-  const f = d.files && d.files[ARQ_GIST];
-  if(!f) throw new Error("o gist não contém "+ARQ_GIST);
-  return JSON.parse(f.content);
+  const dados = await gh("/gists/" + sync.gist);
+  const arquivo = dados.files && dados.files[ARQUIVO_GIST];
+  if(!arquivo) throw new Error("o gist não contém " + ARQUIVO_GIST);
+  if(arquivo.truncated && arquivo.raw_url){
+    const bruto = await fetch(arquivo.raw_url);
+    if(!bruto.ok) throw new Error("não foi possível ler o conteúdo completo do gist");
+    return migrar(await bruto.json());
+  }
+  return migrar(JSON.parse(arquivo.content));
 }
 
-function aplicarRemoto(rem){
-  estado = Object.assign({feitas:{},notas:{},inicio:"",abertas:{},ts:0}, rem);
-  $("#inicio").value = estado.inicio || $("#inicio").value;
-  Armazem.gravar(JSON.stringify(estado));
-  atualizar();
+function retomarEnvio(){
+  if(!envioSuspenso) return;
+  envioSuspenso = false;
+  syncLog("envio automático retomado");
 }
 
 function agendarEnvio(){
-  if(!sync.ativo || !sync.token) return;
+  if(envioSuspenso || !sync.ativo || !sync.token) return;
   clearTimeout(envioTimer);
-  syncEstado("pendente","enviando…");
-  envioTimer = setTimeout(async ()=>{
-    try{ await enviarGist(); syncEstado("ok","sincronizado"); syncLog("progresso enviado"); }
-    catch(e){ syncEstado("erro","falhou"); syncLog("erro ao enviar: "+e.message); }
-  }, 4000);
+  syncEstado("pendente", "enviando…");
+  envioTimer = setTimeout(async () => {
+    envioTimer = null;
+    try{ await enviarGist(); syncEstado("ok", "sincronizado"); syncLog("progresso enviado"); }
+    catch(erro){ syncEstado("erro", "falhou"); syncLog("erro ao enviar: " + erro.message); }
+  }, ATRASO_ENVIO_MS);
 }
 
 async function sincronizarInicio(){
   if(!sync.ativo || !sync.token) return;
-  syncEstado("pendente","verificando…");
+  syncEstado("pendente", "verificando…");
   try{
     if(!sync.gist){
       await enviarGist();
-      syncEstado("ok","sincronizado");
-      syncLog("gist criado: "+sync.gist);
+      syncEstado("ok", "sincronizado");
+      syncLog("gist criado: " + sync.gist);
       return;
     }
-    const rem = await baixarGist();
-    const meu = estado.ts||0, dele = rem.ts||0;
-    if(dele > meu){ aplicarRemoto(rem); syncLog("progresso baixado da nuvem"); }
-    else if(meu > dele){ await enviarGist(); syncLog("progresso local era mais novo, enviado"); }
-    else syncLog("já estava em dia");
-    syncEstado("ok","sincronizado");
-  }catch(e){
-    syncEstado("erro","falhou");
-    syncLog("erro: "+e.message);
+    const remoto = await baixarGist();
+    const antesLocal = assinatura(estado);
+    const antesRemoto = assinatura(remoto);
+    await aplicarEstado(mesclar(estado, remoto));
+    const depois = assinatura(estado);
+    if(depois !== antesRemoto){
+      await enviarGist();
+      syncLog(depois === antesLocal ? "nuvem atualizada com o progresso local" : "progressos combinados e enviados");
+    }else{
+      syncLog(depois === antesLocal ? "já estava em dia" : "progresso baixado da nuvem");
+    }
+    syncEstado("ok", "sincronizado");
+  }catch(erro){
+    syncEstado("erro", "falhou");
+    syncLog("erro: " + erro.message);
   }
 }
 
@@ -730,7 +2488,7 @@ function refletirSync(){
   $("#tok").value = sync.token || "";
   $("#gid").value = sync.gist || "";
   $("#conectar").textContent = sync.ativo ? "Reconectar" : "Conectar";
-  if(!sync.ativo) syncEstado("off","desligado");
+  if(!sync.ativo) syncEstado("off", "desligado");
 }
 
 function ligarSync(){
@@ -738,264 +2496,305 @@ function ligarSync(){
   refletirSync();
   if(sync.ativo) $("#painelSync").open = false;
 
-  $("#conectar").onclick = async ()=>{
+  $("#conectar").onclick = async () => {
     sync.token = $("#tok").value.trim();
-    sync.gist  = $("#gid").value.trim();
-    if(!sync.token){ syncLog("cole um token com escopo gist"); return; }
-    sync.ativo = true; gravarSync(); refletirSync();
+    sync.gist = $("#gid").value.trim();
+    if(!sync.token){ syncLog("cole um token com permissão de gist"); return; }
+    sync.ativo = true; envioSuspenso = false; gravarSync(); refletirSync();
     await sincronizarInicio();
   };
-  $("#enviarAgora").onclick = async ()=>{
+  $("#enviarAgora").onclick = async () => {
     if(!sync.ativo){ syncLog("conecte primeiro"); return; }
-    clearTimeout(envioTimer);
-    syncEstado("pendente","enviando…");
-    try{ await enviarGist(); syncEstado("ok","sincronizado"); syncLog("enviado manualmente"); }
-    catch(e){ syncEstado("erro","falhou"); syncLog("erro: "+e.message); }
+    clearTimeout(envioTimer); envioTimer = null; envioSuspenso = false;
+    syncEstado("pendente", "enviando…");
+    try{ await enviarGist(); syncEstado("ok", "sincronizado"); syncLog("enviado manualmente"); }
+    catch(erro){ syncEstado("erro", "falhou"); syncLog("erro: " + erro.message); }
   };
-  $("#baixarAgora").onclick = async ()=>{
+  $("#baixarAgora").onclick = async () => {
     if(!sync.ativo || !sync.gist){ syncLog("conecte primeiro"); return; }
-    if(!confirm("Isso substitui o progresso deste computador pelo que está no gist. Continuar?")) return;
-    syncEstado("pendente","baixando…");
-    try{ aplicarRemoto(await baixarGist()); syncEstado("ok","sincronizado"); syncLog("baixado manualmente"); }
-    catch(e){ syncEstado("erro","falhou"); syncLog("erro: "+e.message); }
+    if(!confirm("Isso substitui o progresso deste computador pelo que está no gist, sem combinar os dois. Continuar?")) return;
+    clearTimeout(envioTimer); envioTimer = null; envioSuspenso = false;
+    syncEstado("pendente", "baixando…");
+    try{ await aplicarEstado(await baixarGist()); syncEstado("ok", "sincronizado"); syncLog("baixado manualmente"); }
+    catch(erro){ syncEstado("erro", "falhou"); syncLog("erro: " + erro.message); }
   };
-  $("#abrirGist").onclick = ()=>{
+  $("#abrirGist").onclick = () => {
     if(!sync.gist){ syncLog("nenhum gist conectado"); return; }
-    window.open("https://gist.github.com/"+sync.gist, "_blank", "noopener");
+    window.open("https://gist.github.com/" + sync.gist, "_blank", "noopener");
   };
-  $("#desconectar").onclick = ()=>{
+  $("#desconectar").onclick = () => {
     if(!confirm("Remove o token deste computador. O gist continua na sua conta. Continuar?")) return;
+    clearTimeout(envioTimer); envioTimer = null;
     sync = {token:"", gist:"", ativo:false};
     gravarSync(); refletirSync(); syncLog("desconectado deste computador");
   };
 
   // envia o que estiver pendente ao trocar de aba ou fechar
-  document.addEventListener("visibilitychange", ()=>{
-    if(document.visibilityState==="hidden" && envioTimer){
-      clearTimeout(envioTimer); envioTimer=null;
-      enviarGist().then(()=>syncEstado("ok","sincronizado")).catch(()=>syncEstado("erro","falhou"));
-    }
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState !== "hidden" || !envioTimer) return;
+    clearTimeout(envioTimer); envioTimer = null;
+    enviarGist({keepalive:true})
+      .then(() => syncEstado("ok", "sincronizado"))
+      .catch(() => syncEstado("erro", "falhou"));
   });
 }
 
 /* ---------- datas ---------- */
-function dataDaSemana(g){
+function dataDaSemana(numero){
   if(!estado.inicio) return "";
-  const d = new Date(estado.inicio+"T12:00:00");
-  d.setDate(d.getDate() + (g-1)*7);
-  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
+  const d = new Date(estado.inicio + "T12:00:00");
+  d.setDate(d.getDate() + (numero - 1) * 7);
+  return d.toLocaleDateString("pt-BR", {day:"2-digit", month:"short", year:"numeric"});
 }
 function semanaCorrente(){
   if(!estado.inicio) return 1;
-  const d = new Date(estado.inicio+"T12:00:00");
-  const dias = Math.floor((Date.now()-d.getTime())/86400000);
-  return Math.min(TOTAL_SEM, Math.max(1, Math.floor(dias/7)+1));
+  const inicio = new Date(estado.inicio + "T12:00:00");
+  const dias = Math.floor((Date.now() - inicio.getTime()) / 86400000);
+  return Math.min(TOTAL_SEMANAS, Math.max(1, Math.floor(dias / 7) + 1));
 }
-
-/* ---------- lógica de conclusão ---------- */
-const idT = (g,i) => "t"+g+"_"+i;
-const feito = k => !!estado.feitas[k];
-function semanaFeita(s){ return s.x.every((_,i)=>feito(idT(s.g,i))); }
-function proximaPendente(){
-  for(const f of PLANO) for(const s of f.s) if(!semanaFeita(s)) return s.g;
-  return TOTAL_SEM;
+function ritmo(atual){
+  if(!estado.inicio) return "";
+  const calendario = semanaCorrente();
+  const diferenca = atual - calendario;
+  if(diferenca === 0) return "no ritmo · calendário S" + calendario;
+  const n = Math.abs(diferenca), plural = n === 1 ? "semana" : "semanas";
+  return (diferenca < 0 ? n + " " + plural + " atrás" : n + " " + plural + " à frente") + " · calendário S" + calendario;
+}
+function duracaoTexto(semanas){
+  const meses = Math.round(semanas / SEMANAS_POR_ANO * MESES_POR_ANO);
+  const anos = Math.floor(meses / MESES_POR_ANO), resto = meses % MESES_POR_ANO;
+  const parteAnos = anos ? anos + (anos === 1 ? " ano" : " anos") : "";
+  const parteMeses = resto ? resto + (resto === 1 ? " mês" : " meses") : "";
+  return [parteAnos, parteMeses].filter(Boolean).join(" e ") || "menos de um mês";
 }
 
 /* ---------- render ---------- */
 function montar(){
-  const cont = $("#fases");
-  const leg = $("#legenda");
+  const container = $("#fases");
+  const legenda = $("#legenda");
   const tiles = $("#tiles");
-  cont.innerHTML=""; leg.innerHTML=""; tiles.innerHTML="";
+  container.innerHTML = ""; legenda.innerHTML = ""; tiles.innerHTML = "";
 
-  PLANO.forEach(f=>{
-    // legenda + tiles
+  FASES.forEach(fase => {
     const grupo = document.createElement("div");
-    grupo.className="tile-grupo";
-    grupo.title = f.n;
-    f.s.forEach(s=>{
-      const b=document.createElement("button");
-      b.className="tile"; b.dataset.g=s.g; b.type="button";
-      b.title = "S"+s.g+" · "+s.t;
-      b.setAttribute("aria-label","Semana "+s.g+": "+s.t);
-      b.onclick=()=>{ const el=document.getElementById("f"+f.i); if(el) el.open=true;
-        estado.abertas[f.i]=true; salvar();
-        setTimeout(()=>document.getElementById("s"+s.g).scrollIntoView({block:"center"}),60); };
-      grupo.appendChild(b);
+    grupo.className = "tile-grupo";
+    grupo.title = fase.nome;
+    fase.semanas.forEach(semana => {
+      const botao = document.createElement("button");
+      botao.className = "tile"; botao.dataset.semana = semana.id; botao.type = "button";
+      botao.title = "S" + semana.numero + " · " + semana.titulo;
+      botao.setAttribute("aria-label", "Semana " + semana.numero + ": " + semana.titulo);
+      botao.onclick = () => {
+        const detalhe = document.getElementById("fase-" + fase.id);
+        if(detalhe) detalhe.open = true;
+        estado.abertas[fase.id] = true; salvar();
+        setTimeout(() => document.getElementById("sem-" + semana.id).scrollIntoView({block:"center"}), 60);
+      };
+      grupo.appendChild(botao);
     });
     tiles.appendChild(grupo);
 
-    const lg=document.createElement("span");
-    lg.innerHTML='<i style="background:var('+f.cor+')"></i>'+f.n;
-    leg.appendChild(lg);
+    const itemLegenda = document.createElement("span");
+    itemLegenda.innerHTML = '<i style="background:var(' + fase.cor + ')"></i>' + fase.nome;
+    legenda.appendChild(itemLegenda);
 
-    // fase
-    const d=document.createElement("details");
-    d.className="fase"; d.id="f"+f.i; d.style.setProperty("--cor","var("+f.cor+")");
-    const ult=f.s[f.s.length-1].g;
-    d.innerHTML = `
+    const detalhe = document.createElement("details");
+    detalhe.className = "fase"; detalhe.id = "fase-" + fase.id;
+    detalhe.style.setProperty("--cor", "var(" + fase.cor + ")");
+    detalhe.innerHTML = `
       <summary class="fase-cab">
-        <span class="fase-num">${String(f.i).padStart(2,"0")}</span>
-        <span><h3 class="fase-tit">${f.n}</h3>
-          <span class="fase-sub">Semanas ${f.ini+1}–${ult} · ${f.s.length*HORAS_SEM}h</span></span>
+        <span class="fase-num">${String(fase.indice).padStart(2, "0")}</span>
+        <span><h3 class="fase-tit">${fase.nome}</h3>
+          <span class="fase-sub">Semanas ${fase.primeiraSemana}–${fase.ultimaSemana} · ${fase.semanas.length * HORAS_POR_SEMANA}h</span></span>
         <span class="fase-dir">
-          <span class="barra"><i data-barra="${f.i}"></i></span>
-          <span class="fase-pct" data-pct="${f.i}">0%</span>
+          <span class="barra"><i data-barra="${fase.id}"></i></span>
+          <span class="fase-pct" data-pct="${fase.id}">0%</span>
           <span class="seta">▶</span>
         </span>
       </summary>
       <div class="fase-corpo">
-        <p class="fase-meta">${f.meta}</p>
-        <div data-semanas="${f.i}"></div>
+        <p class="fase-meta">${fase.meta}</p>
+        <div data-semanas="${fase.id}"></div>
         <div class="nota">
-          <label for="nt${f.i}">Anotações desta fase</label>
-          <textarea id="nt${f.i}" data-nota="${f.i}" placeholder="Dúvidas, links, decisões de projeto…"></textarea>
+          <label for="nota-${fase.id}">Anotações desta fase</label>
+          <textarea id="nota-${fase.id}" data-nota="${fase.id}" placeholder="Dúvidas, links, decisões de projeto…"></textarea>
         </div>
       </div>`;
-    cont.appendChild(d);
+    container.appendChild(detalhe);
 
-    const box=d.querySelector('[data-semanas="'+f.i+'"]');
-    f.s.forEach(s=>{
-      const art=document.createElement("article");
-      art.className="sem"; art.id="s"+s.g; art.dataset.g=s.g;
-      art.innerHTML = `
+    const caixa = detalhe.querySelector('[data-semanas="' + fase.id + '"]');
+    fase.semanas.forEach(semana => {
+      const artigo = document.createElement("article");
+      artigo.className = "sem"; artigo.id = "sem-" + semana.id; artigo.dataset.semana = semana.id;
+      artigo.innerHTML = `
         <div class="sem-cab">
-          <span class="sem-num">S${s.g}</span>
-          <h4 class="sem-tit">${s.t}</h4>
-          <span class="sem-data" data-data="${s.g}"></span>
+          <span class="sem-num">S${semana.numero}</span>
+          <h4 class="sem-tit">${semana.titulo}</h4>
+          <span class="sem-data" data-data="${semana.id}"></span>
         </div>
         <ul class="tarefas">
-          ${s.x.map((tx,i)=>`<li><label class="tk">
-            <input type="checkbox" data-k="${idT(s.g,i)}">
-            <span class="box">✓</span><span class="txt">${tx}</span>
+          ${semana.tarefas.map((texto, i) => `<li><label class="tk">
+            <input type="checkbox" data-k="${chaveTarefa(semana.id, i)}">
+            <span class="box">✓</span><span class="txt">${texto}</span>
           </label></li>`).join("")}
         </ul>
-        ${refsHtml(s)}`;
-      box.appendChild(art);
+        ${htmlRefs(semana)}`;
+      caixa.appendChild(artigo);
     });
 
-    d.addEventListener("toggle",()=>{ estado.abertas[f.i]=d.open; salvar(); });
-    const ta=d.querySelector("textarea");
-    ta.addEventListener("input",()=>{ estado.notas[f.i]=ta.value; salvar(); });
+    detalhe.addEventListener("toggle", () => { estado.abertas[fase.id] = detalhe.open; salvar(); });
+    const anotacoes = detalhe.querySelector("textarea");
+    anotacoes.addEventListener("input", () => { estado.notas[fase.id] = anotacoes.value; salvar(); });
   });
 
-  cont.addEventListener("change",e=>{
-    if(e.target.matches("input[type=checkbox]")){
-      const k=e.target.dataset.k;
-      if(e.target.checked) estado.feitas[k]=1; else delete estado.feitas[k];
-      salvar(); atualizar();
-    }
+  container.addEventListener("change", evento => {
+    if(!evento.target.matches("input[type=checkbox]")) return;
+    const chave = evento.target.dataset.k;
+    if(evento.target.checked) estado.feitas[chave] = 1; else delete estado.feitas[chave];
+    salvar(); atualizar();
   });
 }
 
 function atualizar(){
   const atual = proximaPendente();
-  let feitasTotal=0;
+  let feitasTotal = 0;
 
-  PLANO.forEach(f=>{
-    let ok=0;
-    f.s.forEach(s=>{
-      const done=semanaFeita(s);
-      if(done){ ok++; feitasTotal++; }
-      const art=document.getElementById("s"+s.g);
-      art.classList.toggle("feita",done);
-      art.classList.toggle("agora",s.g===atual);
-      art.querySelector('[data-data="'+s.g+'"]').textContent =
-        (s.g===atual ? "◆ VOCÊ ESTÁ AQUI" : "") + (estado.inicio ? (s.g===atual?" · ":"")+dataDaSemana(s.g) : "");
-      s.x.forEach((_,i)=>{
-        const cb=art.querySelector('input[data-k="'+idT(s.g,i)+'"]');
-        cb.checked = feito(idT(s.g,i));
+  FASES.forEach(fase => {
+    let concluidas = 0;
+    fase.semanas.forEach(semana => {
+      const pronta = semanaFeita(semana);
+      if(pronta){ concluidas++; feitasTotal++; }
+      const artigo = document.getElementById("sem-" + semana.id);
+      artigo.classList.toggle("feita", pronta);
+      artigo.classList.toggle("agora", semana.numero === atual);
+      artigo.querySelector('[data-data="' + semana.id + '"]').textContent =
+        (semana.numero === atual ? "◆ VOCÊ ESTÁ AQUI" : "") +
+        (estado.inicio ? (semana.numero === atual ? " · " : "") + dataDaSemana(semana.numero) : "");
+      semana.tarefas.forEach((_, i) => {
+        const chave = chaveTarefa(semana.id, i);
+        artigo.querySelector('input[data-k="' + chave + '"]').checked = feito(chave);
       });
-      const tile=document.querySelector('.tile[data-g="'+s.g+'"]');
-      tile.classList.toggle("ok",done);
-      tile.classList.toggle("agora",s.g===atual);
-      tile.style.background = done ? "var("+f.cor+")" : "";
+      const tile = document.querySelector('.tile[data-semana="' + semana.id + '"]');
+      tile.classList.toggle("ok", pronta);
+      tile.classList.toggle("agora", semana.numero === atual);
+      tile.style.background = pronta ? "var(" + fase.cor + ")" : "";
     });
-    const p=Math.round(ok/f.s.length*100);
-    document.querySelector('[data-barra="'+f.i+'"]').style.width=p+"%";
-    document.querySelector('[data-pct="'+f.i+'"]').textContent=p+"%";
-    const ta=document.querySelector('[data-nota="'+f.i+'"]');
-    if(document.activeElement!==ta) ta.value = estado.notas[f.i]||"";
-    const det=document.getElementById("f"+f.i);
-    if(estado.abertas[f.i]!==undefined) det.open=!!estado.abertas[f.i];
+    const pct = Math.round(concluidas / fase.semanas.length * 100);
+    document.querySelector('[data-barra="' + fase.id + '"]').style.width = pct + "%";
+    document.querySelector('[data-pct="' + fase.id + '"]').textContent = pct + "%";
+    const anotacoes = document.querySelector('[data-nota="' + fase.id + '"]');
+    if(document.activeElement !== anotacoes) anotacoes.value = estado.notas[fase.id] || "";
+    const detalhe = document.getElementById("fase-" + fase.id);
+    if(estado.abertas[fase.id] !== undefined) detalhe.open = !!estado.abertas[fase.id];
   });
 
-  const pct=Math.round(feitasTotal/TOTAL_SEM*100);
-  $("#mapaPct").textContent=pct+"%";
-  $("#stSem").innerHTML=feitasTotal+' <small>/ '+TOTAL_SEM+'</small>';
-  $("#stHoras").innerHTML=(feitasTotal*HORAS_SEM)+' <small>/ '+(TOTAL_SEM*HORAS_SEM)+' h</small>';
-  $("#stAtual").textContent="S"+atual;
+  $("#mapaPct").textContent = Math.round(feitasTotal / TOTAL_SEMANAS * 100) + "%";
+  $("#stSem").innerHTML = feitasTotal + ' <small>/ ' + TOTAL_SEMANAS + '</small>';
+  $("#stHoras").innerHTML = (feitasTotal * HORAS_POR_SEMANA) + ' <small>/ ' + TOTAL_HORAS + ' h</small>';
+  const textoRitmo = ritmo(atual);
+  $("#stAtual").innerHTML = "S" + atual + (textoRitmo ? ' <small>' + textoRitmo + '</small>' : "");
   if(estado.inicio){
-    const d=new Date(estado.inicio+"T12:00:00");
-    d.setDate(d.getDate()+(TOTAL_SEM-1)*7);
-    $("#stFim").textContent=d.toLocaleDateString("pt-BR",{month:"short",year:"numeric"});
-  } else $("#stFim").textContent="—";
+    const fim = new Date(estado.inicio + "T12:00:00");
+    fim.setDate(fim.getDate() + (TOTAL_SEMANAS - 1) * 7);
+    $("#stFim").textContent = fim.toLocaleDateString("pt-BR", {month:"short", year:"numeric"});
+  }else{
+    $("#stFim").textContent = "—";
+  }
 
   aplicarFiltro();
 }
 
-let filtro="tudo";
+let filtro = "tudo";
 function aplicarFiltro(){
-  document.querySelectorAll(".sem").forEach(a=>{
-    a.hidden = (filtro==="pend" && a.classList.contains("feita"));
+  document.querySelectorAll(".sem").forEach(artigo => {
+    artigo.hidden = (filtro === "pend" && artigo.classList.contains("feita"));
   });
 }
 
 /* ---------- controles ---------- */
 function ligarControles(){
-  const inp=$("#inicio");
-  inp.value = estado.inicio || new Date().toISOString().slice(0,10);
-  estado.inicio = inp.value;
-  inp.addEventListener("change",()=>{ estado.inicio=inp.value; salvar(); atualizar(); });
+  const campoInicio = $("#inicio");
+  campoInicio.value = estado.inicio || new Date().toISOString().slice(0, 10);
+  estado.inicio = campoInicio.value;
+  campoInicio.addEventListener("change", () => { estado.inicio = campoInicio.value; salvar(); atualizar(); });
 
-  const bt=$("#fTudo"), bp=$("#fPend");
-  bt.onclick=()=>{filtro="tudo"; bt.setAttribute("aria-pressed","true"); bp.setAttribute("aria-pressed","false"); aplicarFiltro();};
-  bp.onclick=()=>{filtro="pend"; bp.setAttribute("aria-pressed","true"); bt.setAttribute("aria-pressed","false"); aplicarFiltro();};
+  const btnTudo = $("#fTudo"), btnPendentes = $("#fPend");
+  btnTudo.onclick = () => { filtro = "tudo"; btnTudo.setAttribute("aria-pressed", "true"); btnPendentes.setAttribute("aria-pressed", "false"); aplicarFiltro(); };
+  btnPendentes.onclick = () => { filtro = "pend"; btnPendentes.setAttribute("aria-pressed", "true"); btnTudo.setAttribute("aria-pressed", "false"); aplicarFiltro(); };
 
-  $("#exportar").onclick=()=>{
-    const blob=new Blob([JSON.stringify(estado,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url; a.download="progresso-godot.json"; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $("#exportar").onclick = () => {
+    const blob = new Blob([JSON.stringify(estado, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "progresso-godot.json"; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  $("#importar").onclick=()=>$("#arquivo").click();
-  $("#arquivo").onchange=e=>{
-    const f=e.target.files[0]; if(!f) return;
-    const fr=new FileReader();
-    fr.onload=()=>{
+  $("#importar").onclick = () => $("#arquivo").click();
+  $("#arquivo").onchange = evento => {
+    const arquivo = evento.target.files[0];
+    if(!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = async () => {
       try{
-        const d=JSON.parse(fr.result);
-        if(typeof d!=="object"||!d) throw 0;
-        estado={feitas:d.feitas||{}, notas:d.notas||{}, inicio:d.inicio||inp.value, abertas:d.abertas||{}};
-        inp.value=estado.inicio;
-        salvar(); atualizar();
-      }catch(err){ alert("Arquivo de progresso inválido. Use um exportado por esta página."); }
-      e.target.value="";
+        const lido = JSON.parse(leitor.result);
+        if(!lido || typeof lido !== "object" || !lido.feitas) throw new Error("sem marcações");
+        const importado = migrar(lido);
+        importado.inicio = importado.inicio || campoInicio.value;
+        importado.ts = Date.now();
+        await aplicarEstado(importado);
+        agendarEnvio();
+      }catch(erro){
+        alert("Arquivo de progresso inválido. Use um exportado por esta página.");
+      }
+      evento.target.value = "";
     };
-    fr.readAsText(f);
+    leitor.readAsText(arquivo);
   };
 
-  $("#zerar").onclick=()=>{
-    if(!confirm("Isso apaga todas as marcações e anotações. Continuar?")) return;
+  $("#zerar").onclick = async () => {
+    const conectado = sync.ativo && sync.gist;
+    const pergunta = conectado
+      ? "Isso apaga todas as marcações e anotações deste computador.\n\nO gist NÃO é apagado, e o envio automático fica suspenso até você clicar em \"Enviar agora\" ou \"Baixar agora\". Continuar?"
+      : "Isso apaga todas as marcações e anotações. Continuar?";
+    if(!confirm(pergunta)) return;
+    clearTimeout(envioTimer); envioTimer = null;
+    if(conectado){ envioSuspenso = true; syncEstado("pendente", "envio suspenso"); }
     Armazem.apagar();
-    estado={feitas:{},notas:{},inicio:inp.value,abertas:{}};
-    salvar(); atualizar();
+    const zerado = estadoVazio();
+    zerado.inicio = campoInicio.value;
+    zerado.ts = Date.now();
+    await aplicarEstado(zerado);
+    syncLog(conectado ? "progresso local zerado — o gist ainda tem a versão anterior" : "");
   };
 }
 
+function preencherCabecalho(){
+  $("#ledeNumeros").textContent =
+    TOTAL_SEMANAS + " semanas, " + FASES.length + " fases, " + TOTAL_HORAS + " horas de estudo.";
+  $("#avisoDuracao").textContent = duracaoTexto(TOTAL_SEMANAS);
+  $("#avisoHoras").textContent = TOTAL_HORAS + " horas";
+  $("#mapaTitulo").textContent = "Mapa das " + TOTAL_SEMANAS + " semanas";
+  document.title = "Plano de estudos — Godot 4.7 · RPG 2D · " + TOTAL_SEMANAS + " semanas";
+}
+
 (async function(){
+  preencherCabecalho();
   await carregar();
   montar();
   ligarControles();
   atualizar();
   // abre a fase da semana atual na primeira visita
-  if(Object.keys(estado.abertas).length===0){
-    const g=proximaPendente();
-    const f=PLANO.find(f=>f.s.some(s=>s.g===g));
-    if(f){ document.getElementById("f"+f.i).open=true; estado.abertas[f.i]=true; salvar(); }
+  if(Object.keys(estado.abertas).length === 0){
+    const numero = proximaPendente();
+    const fase = FASES.find(f => f.semanas.some(s => s.numero === numero));
+    if(fase){
+      document.getElementById("fase-" + fase.id).open = true;
+      estado.abertas[fase.id] = true;
+      salvar();
+    }
   }
   ligarSync();
   sincronizarInicio();
 })();
 </script>
+</html>
